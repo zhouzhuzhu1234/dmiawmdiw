@@ -1,0 +1,80 @@
+system:
+  version: "2.0.1" # 为解决部分开关(switch)无法识别问题，将other模型尺寸更换为704，且更换other类模型
+camera:
+  capture_retries: 1
+  grab_timeout_ms: 3000
+  hik_ips:
+  - 192.168.1.10
+  - 192.168.1.11
+  - 192.168.1.16
+  - 192.168.1.14
+  - 192.168.1.17
+  reconnect_interval_ms: 10000
+  reconnect_retries: 10
+  type: mock
+log:
+  dir: ./logs
+  file_name: vision_system.log
+  level: INFO
+logic:
+  camera_rules:
+    1:
+      min_counts:
+        logo: 1
+        screw: 4
+    2:
+      back_fin_spot:
+        enabled: true
+        ignore_boxes:
+        - - 0
+          - 0
+          - 600
+          - 470
+        max_area: 4000
+        ng_area: 200
+      min_counts:
+        screw: 5
+        switch: 1
+    3:
+      min_counts:
+        screw: 0
+    4:
+      min_counts:
+        screw: 6
+    5:
+      min_counts:
+        nameplate: 1
+        screw: 8
+  capture_only: false
+  ng_if_any_box: true
+model:
+  other:
+    class_mapping:
+      0: 0
+      1: 2
+      2: 3
+    conf_threshold: 0.4
+    input_size: 704
+    iou_threshold: 0.4
+    path: models/best_other.onnx
+  profile: true
+  provider_options:
+    DmlExecutionProvider:
+      device_id: 1
+  providers:
+  - DmlExecutionProvider
+  - CPUExecutionProvider
+  screw:
+    class_mapping:
+      0: 1
+    conf_threshold: 0.4
+    input_size: 1280
+    iou_threshold: 0.4
+    path: models/best_screw_n.onnx
+save:
+  save_camera_raw_image: false
+  save_infer_input_image: false
+  save_result_image: true
+server:
+  host: 127.0.0.1
+  port: 5000

@@ -1,0 +1,646 @@
+2026-07-15 15:08:33 [信息] 系统启动中...
+2026-07-15 15:08:33 [信息] ==================================================
+2026-07-15 15:08:33 [信息] 当前配置:
+2026-07-15 15:08:33 [信息]   [服务器] host=127.0.0.1 port=5000
+2026-07-15 15:08:33 [信息]   [相机] type=mock
+2026-07-15 15:08:33 [信息]   [存储] output_root=./output
+2026-07-15 15:08:33 [信息]   [日志] dir=./logs level=INFO
+2026-07-15 15:08:33 [信息]   [模型] providers=['DmlExecutionProvider', 'CPUExecutionProvider']
+2026-07-15 15:08:33 [信息]     screw 模型: path=models/best_screw_n.onnx  input_size=1280  conf_threshold=0.4  iou_threshold=0.4
+2026-07-15 15:08:33 [信息]     other 模型: path=models/best_other.onnx  input_size=704  conf_threshold=0.4  iou_threshold=0.4
+2026-07-15 15:08:33 [信息] ==================================================
+2026-07-15 15:08:33 [信息] 初始化螺丝检测模型...
+2026-07-15 15:08:33 [信息] ONNX 模型加载成功 (providers=['CPUExecutionProvider']): models/best_screw_n.onnx
+2026-07-15 15:08:33 [信息] 开始模型预热 (运行 5 次)...
+2026-07-15 15:08:35 [信息] 模型预热完成，耗时 1607 ms
+2026-07-15 15:08:35 [信息] 初始化其他类检测模型...
+2026-07-15 15:08:35 [信息] ONNX 模型加载成功 (providers=['CPUExecutionProvider']): models/best_other.onnx
+2026-07-15 15:08:35 [信息] 开始模型预热 (运行 5 次)...
+2026-07-15 15:08:36 [信息] 模型预热完成，耗时 427 ms
+2026-07-15 15:08:36 [信息] TCP 服务已启动，输入 q 并按回车退出。
+2026-07-15 15:08:36 [信息] TCP 服务启动: 127.0.0.1:5000
+2026-07-15 15:08:48 [信息] 客户端连接: ('127.0.0.1', 10428)
+2026-07-15 15:08:55 [信息] 收到请求: {'cmd': 'detect', 'barcode': '85848_WVSTEIC586SP', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,85848_WVSTEIC586SP,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:08:55 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:08:55 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85848_WVSTEIC586SP\raw\85848_WVSTEIC586SP_01.jpg
+2026-07-15 15:08:55 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85848_WVSTEIC586SP\raw\85848_WVSTEIC586SP_05.jpg
+2026-07-15 15:08:55 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85848_WVSTEIC586SP\raw\85848_WVSTEIC586SP_03.jpg
+2026-07-15 15:08:55 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85848_WVSTEIC586SP\raw\85848_WVSTEIC586SP_02.jpg
+2026-07-15 15:08:55 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85848_WVSTEIC586SP\raw\85848_WVSTEIC586SP_04.jpg
+2026-07-15 15:08:55 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85848_WVSTEIC586SP\result\85848_WVSTEIC586SP_03.jpg
+2026-07-15 15:08:56 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85848_WVSTEIC586SP\result\85848_WVSTEIC586SP_01.jpg
+2026-07-15 15:08:56 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85848_WVSTEIC586SP\result\85848_WVSTEIC586SP_04.jpg
+2026-07-15 15:08:56 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85848_WVSTEIC586SP\result\85848_WVSTEIC586SP_02.jpg
+2026-07-15 15:08:56 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85848_WVSTEIC586SP\ng\85848_WVSTEIC586SP_02.jpg
+2026-07-15 15:08:57 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85848_WVSTEIC586SP\result\85848_WVSTEIC586SP_05.jpg
+2026-07-15 15:08:57 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85848_WVSTEIC586SP\result.json
+2026-07-15 15:08:57 [信息] 返回响应: cmd=detect code=0 barcode=85848_WVSTEIC586SP judge=NG totalMs=1420
+2026-07-15 15:09:19 [信息] 系统启动中...
+2026-07-15 15:09:19 [信息] ==================================================
+2026-07-15 15:09:19 [信息] 当前配置:
+2026-07-15 15:09:19 [信息]   [服务器] host=127.0.0.1 port=5000
+2026-07-15 15:09:19 [信息]   [相机] type=mock
+2026-07-15 15:09:19 [信息]   [存储] output_root=./output
+2026-07-15 15:09:19 [信息]   [日志] dir=./logs level=INFO
+2026-07-15 15:09:19 [信息]   [模型] providers=['DmlExecutionProvider', 'CPUExecutionProvider']
+2026-07-15 15:09:19 [信息]     screw 模型: path=models/best_screw_n.onnx  input_size=1280  conf_threshold=0.4  iou_threshold=0.4
+2026-07-15 15:09:19 [信息]     other 模型: path=models/best_other.onnx  input_size=704  conf_threshold=0.4  iou_threshold=0.4
+2026-07-15 15:09:19 [信息] ==================================================
+2026-07-15 15:09:19 [信息] 初始化螺丝检测模型...
+2026-07-15 15:09:19 [信息] ONNX 模型加载成功 (providers=['CPUExecutionProvider']): models/best_screw_n.onnx
+2026-07-15 15:09:19 [信息] 开始模型预热 (运行 5 次)...
+2026-07-15 15:09:21 [信息] 模型预热完成，耗时 1557 ms
+2026-07-15 15:09:21 [信息] 初始化其他类检测模型...
+2026-07-15 15:09:21 [信息] ONNX 模型加载成功 (providers=['CPUExecutionProvider']): models/best_other.onnx
+2026-07-15 15:09:21 [信息] 开始模型预热 (运行 5 次)...
+2026-07-15 15:09:21 [信息] 模型预热完成，耗时 432 ms
+2026-07-15 15:09:21 [信息] TCP 服务已启动，输入 q 并按回车退出。
+2026-07-15 15:09:21 [信息] TCP 服务启动: 127.0.0.1:5000
+2026-07-15 15:09:23 [信息] 客户端连接: ('127.0.0.1', 4832)
+2026-07-15 15:09:31 [信息] 收到请求: {'cmd': 'detect', 'barcode': '16853_OPTTSWO94SG7', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,16853_OPTTSWO94SG7,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:09:31 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:09:31 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16853_OPTTSWO94SG7\raw\16853_OPTTSWO94SG7_01.jpg
+2026-07-15 15:09:31 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16853_OPTTSWO94SG7\raw\16853_OPTTSWO94SG7_05.jpg
+2026-07-15 15:09:31 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16853_OPTTSWO94SG7\raw\16853_OPTTSWO94SG7_02.jpg
+2026-07-15 15:09:31 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16853_OPTTSWO94SG7\raw\16853_OPTTSWO94SG7_03.jpg
+2026-07-15 15:09:31 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16853_OPTTSWO94SG7\raw\16853_OPTTSWO94SG7_04.jpg
+2026-07-15 15:09:31 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16853_OPTTSWO94SG7\result\16853_OPTTSWO94SG7_03.jpg
+2026-07-15 15:09:31 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16853_OPTTSWO94SG7\result\16853_OPTTSWO94SG7_01.jpg
+2026-07-15 15:09:32 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16853_OPTTSWO94SG7\result\16853_OPTTSWO94SG7_05.jpg
+2026-07-15 15:09:32 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16853_OPTTSWO94SG7\result\16853_OPTTSWO94SG7_02.jpg
+2026-07-15 15:09:32 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16853_OPTTSWO94SG7\ng\16853_OPTTSWO94SG7_02.jpg
+2026-07-15 15:09:32 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16853_OPTTSWO94SG7\result\16853_OPTTSWO94SG7_04.jpg
+2026-07-15 15:09:32 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16853_OPTTSWO94SG7\result.json
+2026-07-15 15:09:32 [信息] 返回响应: cmd=detect code=0 barcode=16853_OPTTSWO94SG7 judge=NG totalMs=1375
+2026-07-15 15:10:22 [信息] 收到请求: {'cmd': 'detect', 'barcode': '25237_S0NVNFL4R8JN', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,25237_S0NVNFL4R8JN,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:10:22 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:10:22 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\25237_S0NVNFL4R8JN\raw\25237_S0NVNFL4R8JN_05.jpg
+2026-07-15 15:10:22 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\25237_S0NVNFL4R8JN\raw\25237_S0NVNFL4R8JN_03.jpg
+2026-07-15 15:10:22 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\25237_S0NVNFL4R8JN\raw\25237_S0NVNFL4R8JN_01.jpg
+2026-07-15 15:10:22 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\25237_S0NVNFL4R8JN\raw\25237_S0NVNFL4R8JN_04.jpg
+2026-07-15 15:10:22 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\25237_S0NVNFL4R8JN\raw\25237_S0NVNFL4R8JN_02.jpg
+2026-07-15 15:10:22 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\25237_S0NVNFL4R8JN\result\25237_S0NVNFL4R8JN_03.jpg
+2026-07-15 15:10:23 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\25237_S0NVNFL4R8JN\result\25237_S0NVNFL4R8JN_05.jpg
+2026-07-15 15:10:23 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\25237_S0NVNFL4R8JN\result\25237_S0NVNFL4R8JN_04.jpg
+2026-07-15 15:10:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\25237_S0NVNFL4R8JN\result\25237_S0NVNFL4R8JN_01.jpg
+2026-07-15 15:10:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\25237_S0NVNFL4R8JN\result\25237_S0NVNFL4R8JN_02.jpg
+2026-07-15 15:10:24 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\25237_S0NVNFL4R8JN\result.json
+2026-07-15 15:10:24 [信息] 返回响应: cmd=detect code=0 barcode=25237_S0NVNFL4R8JN judge=OK totalMs=1686
+2026-07-15 15:10:59 [信息] 系统启动中...
+2026-07-15 15:10:59 [信息] ==================================================
+2026-07-15 15:10:59 [信息] 当前配置:
+2026-07-15 15:10:59 [信息]   [服务器] host=127.0.0.1 port=5000
+2026-07-15 15:10:59 [信息]   [相机] type=mock
+2026-07-15 15:10:59 [信息]   [存储] output_root=./output
+2026-07-15 15:10:59 [信息]   [日志] dir=./logs level=INFO
+2026-07-15 15:10:59 [信息]   [模型] providers=['DmlExecutionProvider', 'CPUExecutionProvider']
+2026-07-15 15:10:59 [信息]     screw 模型: path=models/best_screw_n.onnx  input_size=1280  conf_threshold=0.4  iou_threshold=0.4
+2026-07-15 15:10:59 [信息]     other 模型: path=models/best_other.onnx  input_size=704  conf_threshold=0.4  iou_threshold=0.4
+2026-07-15 15:10:59 [信息] ==================================================
+2026-07-15 15:10:59 [信息] 初始化螺丝检测模型...
+2026-07-15 15:11:01 [信息] ONNX 模型加载成功 (providers=['DmlExecutionProvider', 'CPUExecutionProvider']): models/best_screw_n.onnx
+2026-07-15 15:11:01 [信息] 开始模型预热 (运行 5 次)...
+2026-07-15 15:11:01 [信息] 模型预热完成，耗时 81 ms
+2026-07-15 15:11:01 [信息] 初始化其他类检测模型...
+2026-07-15 15:11:01 [信息] ONNX 模型加载成功 (providers=['DmlExecutionProvider', 'CPUExecutionProvider']): models/best_other.onnx
+2026-07-15 15:11:01 [信息] 开始模型预热 (运行 5 次)...
+2026-07-15 15:11:01 [信息] 模型预热完成，耗时 33 ms
+2026-07-15 15:11:01 [信息] TCP 服务已启动，输入 q 并按回车退出。
+2026-07-15 15:11:01 [信息] TCP 服务启动: 127.0.0.1:5000
+2026-07-15 15:11:07 [信息] 客户端连接: ('127.0.0.1', 14436)
+2026-07-15 15:11:24 [信息] 收到请求: {'cmd': 'detect', 'barcode': '45055_I15N2OZJ0C76', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,45055_I15N2OZJ0C76,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:11:24 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:11:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45055_I15N2OZJ0C76\raw\45055_I15N2OZJ0C76_01.jpg
+2026-07-15 15:11:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45055_I15N2OZJ0C76\raw\45055_I15N2OZJ0C76_05.jpg
+2026-07-15 15:11:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45055_I15N2OZJ0C76\raw\45055_I15N2OZJ0C76_02.jpg
+2026-07-15 15:11:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45055_I15N2OZJ0C76\raw\45055_I15N2OZJ0C76_03.jpg
+2026-07-15 15:11:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45055_I15N2OZJ0C76\raw\45055_I15N2OZJ0C76_04.jpg
+2026-07-15 15:11:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45055_I15N2OZJ0C76\result\45055_I15N2OZJ0C76_01.jpg
+2026-07-15 15:11:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45055_I15N2OZJ0C76\result\45055_I15N2OZJ0C76_05.jpg
+2026-07-15 15:11:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45055_I15N2OZJ0C76\result\45055_I15N2OZJ0C76_03.jpg
+2026-07-15 15:11:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45055_I15N2OZJ0C76\result\45055_I15N2OZJ0C76_04.jpg
+2026-07-15 15:11:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45055_I15N2OZJ0C76\result\45055_I15N2OZJ0C76_02.jpg
+2026-07-15 15:11:24 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45055_I15N2OZJ0C76\result.json
+2026-07-15 15:11:24 [信息] 返回响应: cmd=detect code=0 barcode=45055_I15N2OZJ0C76 judge=OK totalMs=301
+2026-07-15 15:11:28 [信息] 收到请求: {'cmd': 'detect', 'barcode': '88136_Z7BDGIWDAA59', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,88136_Z7BDGIWDAA59,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:11:28 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:11:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\88136_Z7BDGIWDAA59\raw\88136_Z7BDGIWDAA59_01.jpg
+2026-07-15 15:11:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\88136_Z7BDGIWDAA59\raw\88136_Z7BDGIWDAA59_02.jpg
+2026-07-15 15:11:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\88136_Z7BDGIWDAA59\raw\88136_Z7BDGIWDAA59_05.jpg
+2026-07-15 15:11:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\88136_Z7BDGIWDAA59\raw\88136_Z7BDGIWDAA59_03.jpg
+2026-07-15 15:11:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\88136_Z7BDGIWDAA59\raw\88136_Z7BDGIWDAA59_04.jpg
+2026-07-15 15:11:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\88136_Z7BDGIWDAA59\result\88136_Z7BDGIWDAA59_03.jpg
+2026-07-15 15:11:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\88136_Z7BDGIWDAA59\result\88136_Z7BDGIWDAA59_01.jpg
+2026-07-15 15:11:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\88136_Z7BDGIWDAA59\result\88136_Z7BDGIWDAA59_05.jpg
+2026-07-15 15:11:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\88136_Z7BDGIWDAA59\result\88136_Z7BDGIWDAA59_04.jpg
+2026-07-15 15:11:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\88136_Z7BDGIWDAA59\result\88136_Z7BDGIWDAA59_02.jpg
+2026-07-15 15:11:28 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\88136_Z7BDGIWDAA59\result.json
+2026-07-15 15:11:28 [信息] 返回响应: cmd=detect code=0 barcode=88136_Z7BDGIWDAA59 judge=OK totalMs=294
+2026-07-15 15:11:45 [信息] 系统启动中...
+2026-07-15 15:11:45 [信息] ==================================================
+2026-07-15 15:11:45 [信息] 当前配置:
+2026-07-15 15:11:45 [信息]   [服务器] host=127.0.0.1 port=5000
+2026-07-15 15:11:45 [信息]   [相机] type=mock
+2026-07-15 15:11:45 [信息]   [存储] output_root=./output
+2026-07-15 15:11:45 [信息]   [日志] dir=./logs level=INFO
+2026-07-15 15:11:45 [信息]   [模型] providers=['DmlExecutionProvider', 'CPUExecutionProvider']
+2026-07-15 15:11:45 [信息]     screw 模型: path=models/best_screw_n.onnx  input_size=1280  conf_threshold=0.4  iou_threshold=0.4
+2026-07-15 15:11:45 [信息]     other 模型: path=models/best_other.onnx  input_size=704  conf_threshold=0.4  iou_threshold=0.4
+2026-07-15 15:11:45 [信息] ==================================================
+2026-07-15 15:11:45 [信息] 初始化螺丝检测模型...
+2026-07-15 15:11:46 [信息] ONNX 模型加载成功 (providers=['DmlExecutionProvider', 'CPUExecutionProvider']): models/best_screw_n.onnx
+2026-07-15 15:11:46 [信息] 开始模型预热 (运行 5 次)...
+2026-07-15 15:11:46 [信息] 模型预热完成，耗时 72 ms
+2026-07-15 15:11:46 [信息] 初始化其他类检测模型...
+2026-07-15 15:11:46 [信息] ONNX 模型加载成功 (providers=['DmlExecutionProvider', 'CPUExecutionProvider']): models/best_other.onnx
+2026-07-15 15:11:46 [信息] 开始模型预热 (运行 5 次)...
+2026-07-15 15:11:46 [信息] 模型预热完成，耗时 27 ms
+2026-07-15 15:11:46 [信息] TCP 服务已启动，输入 q 并按回车退出。
+2026-07-15 15:11:46 [信息] TCP 服务启动: 127.0.0.1:5000
+2026-07-15 15:11:51 [信息] 客户端连接: ('127.0.0.1', 8897)
+2026-07-15 15:11:52 [信息] 收到请求: {'cmd': 'detect', 'barcode': '99476_JZIHAAQVIMOT', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,99476_JZIHAAQVIMOT,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:11:52 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:11:53 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\99476_JZIHAAQVIMOT\raw\99476_JZIHAAQVIMOT_01.jpg
+2026-07-15 15:11:53 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\99476_JZIHAAQVIMOT\raw\99476_JZIHAAQVIMOT_03.jpg
+2026-07-15 15:11:53 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\99476_JZIHAAQVIMOT\raw\99476_JZIHAAQVIMOT_05.jpg
+2026-07-15 15:11:53 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\99476_JZIHAAQVIMOT\raw\99476_JZIHAAQVIMOT_02.jpg
+2026-07-15 15:11:53 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\99476_JZIHAAQVIMOT\raw\99476_JZIHAAQVIMOT_04.jpg
+2026-07-15 15:11:53 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\99476_JZIHAAQVIMOT\result\99476_JZIHAAQVIMOT_03.jpg
+2026-07-15 15:11:53 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\99476_JZIHAAQVIMOT\result\99476_JZIHAAQVIMOT_01.jpg
+2026-07-15 15:11:53 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\99476_JZIHAAQVIMOT\result\99476_JZIHAAQVIMOT_05.jpg
+2026-07-15 15:11:53 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\99476_JZIHAAQVIMOT\result\99476_JZIHAAQVIMOT_02.jpg
+2026-07-15 15:11:53 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\99476_JZIHAAQVIMOT\result\99476_JZIHAAQVIMOT_04.jpg
+2026-07-15 15:11:53 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\99476_JZIHAAQVIMOT\result.json
+2026-07-15 15:11:53 [信息] 返回响应: cmd=detect code=0 barcode=99476_JZIHAAQVIMOT judge=OK totalMs=344
+2026-07-15 15:12:14 [信息] 收到请求: {'cmd': 'detect', 'barcode': '87925_ZLM89QZAJF9H', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,87925_ZLM89QZAJF9H,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:12:14 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:12:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87925_ZLM89QZAJF9H\raw\87925_ZLM89QZAJF9H_01.jpg
+2026-07-15 15:12:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87925_ZLM89QZAJF9H\raw\87925_ZLM89QZAJF9H_03.jpg
+2026-07-15 15:12:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87925_ZLM89QZAJF9H\raw\87925_ZLM89QZAJF9H_02.jpg
+2026-07-15 15:12:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87925_ZLM89QZAJF9H\raw\87925_ZLM89QZAJF9H_05.jpg
+2026-07-15 15:12:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87925_ZLM89QZAJF9H\raw\87925_ZLM89QZAJF9H_04.jpg
+2026-07-15 15:12:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87925_ZLM89QZAJF9H\result\87925_ZLM89QZAJF9H_03.jpg
+2026-07-15 15:12:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87925_ZLM89QZAJF9H\result\87925_ZLM89QZAJF9H_01.jpg
+2026-07-15 15:12:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87925_ZLM89QZAJF9H\result\87925_ZLM89QZAJF9H_02.jpg
+2026-07-15 15:12:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87925_ZLM89QZAJF9H\result\87925_ZLM89QZAJF9H_05.jpg
+2026-07-15 15:12:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87925_ZLM89QZAJF9H\result\87925_ZLM89QZAJF9H_04.jpg
+2026-07-15 15:12:14 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87925_ZLM89QZAJF9H\result.json
+2026-07-15 15:12:14 [信息] 返回响应: cmd=detect code=0 barcode=87925_ZLM89QZAJF9H judge=OK totalMs=327
+2026-07-15 15:12:19 [信息] 收到请求: {'cmd': 'detect', 'barcode': '95999_DQXWUG6TRECC', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,95999_DQXWUG6TRECC,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:12:19 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:12:19 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95999_DQXWUG6TRECC\raw\95999_DQXWUG6TRECC_01.jpg
+2026-07-15 15:12:19 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95999_DQXWUG6TRECC\raw\95999_DQXWUG6TRECC_05.jpg
+2026-07-15 15:12:19 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95999_DQXWUG6TRECC\raw\95999_DQXWUG6TRECC_02.jpg
+2026-07-15 15:12:19 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95999_DQXWUG6TRECC\raw\95999_DQXWUG6TRECC_03.jpg
+2026-07-15 15:12:19 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95999_DQXWUG6TRECC\raw\95999_DQXWUG6TRECC_04.jpg
+2026-07-15 15:12:19 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95999_DQXWUG6TRECC\result\95999_DQXWUG6TRECC_03.jpg
+2026-07-15 15:12:19 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95999_DQXWUG6TRECC\result\95999_DQXWUG6TRECC_01.jpg
+2026-07-15 15:12:19 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95999_DQXWUG6TRECC\result\95999_DQXWUG6TRECC_05.jpg
+2026-07-15 15:12:19 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95999_DQXWUG6TRECC\result\95999_DQXWUG6TRECC_02.jpg
+2026-07-15 15:12:19 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95999_DQXWUG6TRECC\result\95999_DQXWUG6TRECC_04.jpg
+2026-07-15 15:12:19 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95999_DQXWUG6TRECC\result.json
+2026-07-15 15:12:19 [信息] 返回响应: cmd=detect code=0 barcode=95999_DQXWUG6TRECC judge=OK totalMs=298
+2026-07-15 15:12:21 [信息] 收到请求: {'cmd': 'detect', 'barcode': '19536_J505N515RU7O', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,19536_J505N515RU7O,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:12:21 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:12:21 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19536_J505N515RU7O\raw\19536_J505N515RU7O_01.jpg
+2026-07-15 15:12:21 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19536_J505N515RU7O\raw\19536_J505N515RU7O_02.jpg
+2026-07-15 15:12:21 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19536_J505N515RU7O\raw\19536_J505N515RU7O_05.jpg
+2026-07-15 15:12:21 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19536_J505N515RU7O\raw\19536_J505N515RU7O_04.jpg
+2026-07-15 15:12:21 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19536_J505N515RU7O\raw\19536_J505N515RU7O_03.jpg
+2026-07-15 15:12:21 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19536_J505N515RU7O\result\19536_J505N515RU7O_03.jpg
+2026-07-15 15:12:21 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19536_J505N515RU7O\result\19536_J505N515RU7O_01.jpg
+2026-07-15 15:12:21 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19536_J505N515RU7O\result\19536_J505N515RU7O_05.jpg
+2026-07-15 15:12:21 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19536_J505N515RU7O\result\19536_J505N515RU7O_02.jpg
+2026-07-15 15:12:21 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19536_J505N515RU7O\result\19536_J505N515RU7O_04.jpg
+2026-07-15 15:12:21 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19536_J505N515RU7O\result.json
+2026-07-15 15:12:21 [信息] 返回响应: cmd=detect code=0 barcode=19536_J505N515RU7O judge=OK totalMs=287
+2026-07-15 15:24:36 [信息] 系统启动中...
+2026-07-15 15:24:36 [信息] ==================================================
+2026-07-15 15:24:36 [信息] 当前配置:
+2026-07-15 15:24:36 [信息]   [服务器] host=127.0.0.1 port=5000
+2026-07-15 15:24:36 [信息]   [相机] type=mock
+2026-07-15 15:24:36 [信息]   [存储] output_root=./output
+2026-07-15 15:24:36 [信息]   [日志] dir=./logs level=INFO
+2026-07-15 15:24:36 [信息]   [模型] providers=['DmlExecutionProvider', 'CPUExecutionProvider']
+2026-07-15 15:24:36 [信息]     screw 模型: path=models/best_screw_n.onnx  input_size=1280  conf_threshold=0.4  iou_threshold=0.4
+2026-07-15 15:24:36 [信息]     other 模型: path=models/best_other.onnx  input_size=704  conf_threshold=0.4  iou_threshold=0.4
+2026-07-15 15:24:36 [信息] ==================================================
+2026-07-15 15:24:36 [信息] 初始化螺丝检测模型...
+2026-07-15 15:24:37 [信息] ONNX 模型加载成功 (providers=['DmlExecutionProvider', 'CPUExecutionProvider']): models/best_screw_n.onnx
+2026-07-15 15:24:37 [信息] 开始模型预热 (运行 5 次)...
+2026-07-15 15:24:37 [信息] 模型预热完成，耗时 67 ms
+2026-07-15 15:24:37 [信息] 初始化其他类检测模型...
+2026-07-15 15:24:38 [信息] ONNX 模型加载成功 (providers=['DmlExecutionProvider', 'CPUExecutionProvider']): models/best_other.onnx
+2026-07-15 15:24:38 [信息] 开始模型预热 (运行 5 次)...
+2026-07-15 15:24:38 [信息] 模型预热完成，耗时 30 ms
+2026-07-15 15:24:38 [信息] TCP 服务已启动，输入 q 并按回车退出。
+2026-07-15 15:24:38 [信息] TCP 服务启动: 127.0.0.1:5000
+2026-07-15 15:24:38 [信息] 客户端连接: ('127.0.0.1', 13780)
+2026-07-15 15:24:44 [信息] 收到请求: {'cmd': 'detect', 'barcode': '85850_V48VJCEW6XLU', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,85850_V48VJCEW6XLU,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:24:44 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:24:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85850_V48VJCEW6XLU\raw\85850_V48VJCEW6XLU_01.jpg
+2026-07-15 15:24:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85850_V48VJCEW6XLU\raw\85850_V48VJCEW6XLU_05.jpg
+2026-07-15 15:24:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85850_V48VJCEW6XLU\raw\85850_V48VJCEW6XLU_02.jpg
+2026-07-15 15:24:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85850_V48VJCEW6XLU\raw\85850_V48VJCEW6XLU_03.jpg
+2026-07-15 15:24:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85850_V48VJCEW6XLU\raw\85850_V48VJCEW6XLU_04.jpg
+2026-07-15 15:24:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85850_V48VJCEW6XLU\result\85850_V48VJCEW6XLU_03.jpg
+2026-07-15 15:24:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85850_V48VJCEW6XLU\result\85850_V48VJCEW6XLU_02.jpg
+2026-07-15 15:24:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85850_V48VJCEW6XLU\result\85850_V48VJCEW6XLU_01.jpg
+2026-07-15 15:24:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85850_V48VJCEW6XLU\result\85850_V48VJCEW6XLU_05.jpg
+2026-07-15 15:24:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85850_V48VJCEW6XLU\result\85850_V48VJCEW6XLU_04.jpg
+2026-07-15 15:24:44 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85850_V48VJCEW6XLU\result.json
+2026-07-15 15:24:44 [信息] 返回响应: cmd=detect code=0 barcode=85850_V48VJCEW6XLU judge=OK totalMs=324
+2026-07-15 15:25:04 [信息] 收到请求: {'cmd': 'detect', 'barcode': '19419_72S8144L2YOW', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,19419_72S8144L2YOW,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:25:04 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:25:04 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19419_72S8144L2YOW\raw\19419_72S8144L2YOW_01.jpg
+2026-07-15 15:25:04 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19419_72S8144L2YOW\raw\19419_72S8144L2YOW_02.jpg
+2026-07-15 15:25:04 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19419_72S8144L2YOW\raw\19419_72S8144L2YOW_05.jpg
+2026-07-15 15:25:04 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19419_72S8144L2YOW\raw\19419_72S8144L2YOW_04.jpg
+2026-07-15 15:25:04 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19419_72S8144L2YOW\raw\19419_72S8144L2YOW_03.jpg
+2026-07-15 15:25:04 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19419_72S8144L2YOW\result\19419_72S8144L2YOW_03.jpg
+2026-07-15 15:25:04 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19419_72S8144L2YOW\result\19419_72S8144L2YOW_01.jpg
+2026-07-15 15:25:04 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19419_72S8144L2YOW\result\19419_72S8144L2YOW_05.jpg
+2026-07-15 15:25:04 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19419_72S8144L2YOW\result\19419_72S8144L2YOW_04.jpg
+2026-07-15 15:25:04 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19419_72S8144L2YOW\result\19419_72S8144L2YOW_02.jpg
+2026-07-15 15:25:04 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\19419_72S8144L2YOW\result.json
+2026-07-15 15:25:04 [信息] 返回响应: cmd=detect code=0 barcode=19419_72S8144L2YOW judge=OK totalMs=348
+2026-07-15 15:25:07 [信息] 收到请求: {'cmd': 'detect', 'barcode': '87537_JOW5SJFOLJAV', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,87537_JOW5SJFOLJAV,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:25:07 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:25:07 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87537_JOW5SJFOLJAV\raw\87537_JOW5SJFOLJAV_01.jpg
+2026-07-15 15:25:07 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87537_JOW5SJFOLJAV\raw\87537_JOW5SJFOLJAV_02.jpg
+2026-07-15 15:25:07 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87537_JOW5SJFOLJAV\raw\87537_JOW5SJFOLJAV_03.jpg
+2026-07-15 15:25:07 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87537_JOW5SJFOLJAV\raw\87537_JOW5SJFOLJAV_05.jpg
+2026-07-15 15:25:07 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87537_JOW5SJFOLJAV\raw\87537_JOW5SJFOLJAV_04.jpg
+2026-07-15 15:25:07 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87537_JOW5SJFOLJAV\result\87537_JOW5SJFOLJAV_03.jpg
+2026-07-15 15:25:07 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87537_JOW5SJFOLJAV\result\87537_JOW5SJFOLJAV_01.jpg
+2026-07-15 15:25:07 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87537_JOW5SJFOLJAV\result\87537_JOW5SJFOLJAV_02.jpg
+2026-07-15 15:25:07 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87537_JOW5SJFOLJAV\result\87537_JOW5SJFOLJAV_05.jpg
+2026-07-15 15:25:07 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87537_JOW5SJFOLJAV\result\87537_JOW5SJFOLJAV_04.jpg
+2026-07-15 15:25:07 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\87537_JOW5SJFOLJAV\result.json
+2026-07-15 15:25:07 [信息] 返回响应: cmd=detect code=0 barcode=87537_JOW5SJFOLJAV judge=OK totalMs=324
+2026-07-15 15:26:03 [信息] 系统启动中...
+2026-07-15 15:26:03 [信息] ==================================================
+2026-07-15 15:26:03 [信息] 当前配置:
+2026-07-15 15:26:03 [信息]   [服务器] host=127.0.0.1 port=5000
+2026-07-15 15:26:03 [信息]   [相机] type=mock
+2026-07-15 15:26:03 [信息]   [存储] output_root=./output
+2026-07-15 15:26:03 [信息]   [日志] dir=./logs level=INFO
+2026-07-15 15:26:03 [信息]   [模型] providers=['DmlExecutionProvider', 'CPUExecutionProvider']
+2026-07-15 15:26:03 [信息]     screw 模型: path=models/best_screw_n.onnx  input_size=1280  conf_threshold=0.4  iou_threshold=0.4
+2026-07-15 15:26:03 [信息]     other 模型: path=models/best_other.onnx  input_size=704  conf_threshold=0.4  iou_threshold=0.4
+2026-07-15 15:26:03 [信息] ==================================================
+2026-07-15 15:26:03 [信息] 初始化螺丝检测模型...
+2026-07-15 15:26:04 [信息] ONNX 模型加载成功 (providers=['DmlExecutionProvider', 'CPUExecutionProvider']): models/best_screw_n.onnx
+2026-07-15 15:26:04 [信息] 开始模型预热 (运行 5 次)...
+2026-07-15 15:26:04 [信息] 模型预热完成，耗时 460 ms
+2026-07-15 15:26:04 [信息] 初始化其他类检测模型...
+2026-07-15 15:26:04 [信息] ONNX 模型加载成功 (providers=['DmlExecutionProvider', 'CPUExecutionProvider']): models/best_other.onnx
+2026-07-15 15:26:04 [信息] 开始模型预热 (运行 5 次)...
+2026-07-15 15:26:05 [信息] 模型预热完成，耗时 130 ms
+2026-07-15 15:26:05 [信息] TCP 服务已启动，输入 q 并按回车退出。
+2026-07-15 15:26:05 [信息] TCP 服务启动: 127.0.0.1:5000
+2026-07-15 15:26:07 [信息] 客户端连接: ('127.0.0.1', 4378)
+2026-07-15 15:26:14 [信息] 收到请求: {'cmd': 'detect', 'barcode': '34213_6I6LBKRITATP', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,34213_6I6LBKRITATP,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:26:14 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:26:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\34213_6I6LBKRITATP\raw\34213_6I6LBKRITATP_05.jpg
+2026-07-15 15:26:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\34213_6I6LBKRITATP\raw\34213_6I6LBKRITATP_01.jpg
+2026-07-15 15:26:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\34213_6I6LBKRITATP\raw\34213_6I6LBKRITATP_03.jpg
+2026-07-15 15:26:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\34213_6I6LBKRITATP\raw\34213_6I6LBKRITATP_02.jpg
+2026-07-15 15:26:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\34213_6I6LBKRITATP\raw\34213_6I6LBKRITATP_04.jpg
+2026-07-15 15:26:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\34213_6I6LBKRITATP\result\34213_6I6LBKRITATP_03.jpg
+2026-07-15 15:26:14 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\34213_6I6LBKRITATP\result\34213_6I6LBKRITATP_01.jpg
+2026-07-15 15:26:15 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\34213_6I6LBKRITATP\result\34213_6I6LBKRITATP_05.jpg
+2026-07-15 15:26:15 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\34213_6I6LBKRITATP\result\34213_6I6LBKRITATP_02.jpg
+2026-07-15 15:26:15 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\34213_6I6LBKRITATP\result\34213_6I6LBKRITATP_04.jpg
+2026-07-15 15:26:15 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\34213_6I6LBKRITATP\result.json
+2026-07-15 15:26:15 [信息] 返回响应: cmd=detect code=0 barcode=34213_6I6LBKRITATP judge=OK totalMs=557
+2026-07-15 15:26:15 [信息] 收到请求: {'cmd': 'detect', 'barcode': '72535_BPWLWZIU0WH8', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,72535_BPWLWZIU0WH8,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:26:15 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:26:15 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\72535_BPWLWZIU0WH8\raw\72535_BPWLWZIU0WH8_01.jpg
+2026-07-15 15:26:15 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\72535_BPWLWZIU0WH8\raw\72535_BPWLWZIU0WH8_02.jpg
+2026-07-15 15:26:15 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\72535_BPWLWZIU0WH8\raw\72535_BPWLWZIU0WH8_04.jpg
+2026-07-15 15:26:15 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\72535_BPWLWZIU0WH8\raw\72535_BPWLWZIU0WH8_03.jpg
+2026-07-15 15:26:15 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\72535_BPWLWZIU0WH8\raw\72535_BPWLWZIU0WH8_05.jpg
+2026-07-15 15:26:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\72535_BPWLWZIU0WH8\result\72535_BPWLWZIU0WH8_03.jpg
+2026-07-15 15:26:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\72535_BPWLWZIU0WH8\result\72535_BPWLWZIU0WH8_01.jpg
+2026-07-15 15:26:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\72535_BPWLWZIU0WH8\result\72535_BPWLWZIU0WH8_05.jpg
+2026-07-15 15:26:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\72535_BPWLWZIU0WH8\result\72535_BPWLWZIU0WH8_02.jpg
+2026-07-15 15:26:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\72535_BPWLWZIU0WH8\result\72535_BPWLWZIU0WH8_04.jpg
+2026-07-15 15:26:16 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\72535_BPWLWZIU0WH8\result.json
+2026-07-15 15:26:16 [信息] 返回响应: cmd=detect code=0 barcode=72535_BPWLWZIU0WH8 judge=OK totalMs=533
+2026-07-15 15:26:23 [信息] 收到请求: {'cmd': 'detect', 'barcode': '85835_C0L2Z9RDELKY', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,85835_C0L2Z9RDELKY,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:26:23 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:26:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85835_C0L2Z9RDELKY\raw\85835_C0L2Z9RDELKY_01.jpg
+2026-07-15 15:26:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85835_C0L2Z9RDELKY\raw\85835_C0L2Z9RDELKY_05.jpg
+2026-07-15 15:26:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85835_C0L2Z9RDELKY\raw\85835_C0L2Z9RDELKY_04.jpg
+2026-07-15 15:26:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85835_C0L2Z9RDELKY\raw\85835_C0L2Z9RDELKY_02.jpg
+2026-07-15 15:26:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85835_C0L2Z9RDELKY\raw\85835_C0L2Z9RDELKY_03.jpg
+2026-07-15 15:26:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85835_C0L2Z9RDELKY\result\85835_C0L2Z9RDELKY_03.jpg
+2026-07-15 15:26:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85835_C0L2Z9RDELKY\result\85835_C0L2Z9RDELKY_01.jpg
+2026-07-15 15:26:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85835_C0L2Z9RDELKY\result\85835_C0L2Z9RDELKY_05.jpg
+2026-07-15 15:26:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85835_C0L2Z9RDELKY\result\85835_C0L2Z9RDELKY_02.jpg
+2026-07-15 15:26:24 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85835_C0L2Z9RDELKY\result\85835_C0L2Z9RDELKY_04.jpg
+2026-07-15 15:26:24 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85835_C0L2Z9RDELKY\result.json
+2026-07-15 15:26:24 [信息] 返回响应: cmd=detect code=0 barcode=85835_C0L2Z9RDELKY judge=OK totalMs=545
+2026-07-15 15:26:25 [信息] 收到请求: {'cmd': 'detect', 'barcode': '13125_ZVW0WGA4F675', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,13125_ZVW0WGA4F675,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:26:25 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:26:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\13125_ZVW0WGA4F675\raw\13125_ZVW0WGA4F675_01.jpg
+2026-07-15 15:26:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\13125_ZVW0WGA4F675\raw\13125_ZVW0WGA4F675_03.jpg
+2026-07-15 15:26:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\13125_ZVW0WGA4F675\raw\13125_ZVW0WGA4F675_05.jpg
+2026-07-15 15:26:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\13125_ZVW0WGA4F675\raw\13125_ZVW0WGA4F675_02.jpg
+2026-07-15 15:26:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\13125_ZVW0WGA4F675\raw\13125_ZVW0WGA4F675_04.jpg
+2026-07-15 15:26:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\13125_ZVW0WGA4F675\result\13125_ZVW0WGA4F675_03.jpg
+2026-07-15 15:26:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\13125_ZVW0WGA4F675\result\13125_ZVW0WGA4F675_01.jpg
+2026-07-15 15:26:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\13125_ZVW0WGA4F675\result\13125_ZVW0WGA4F675_05.jpg
+2026-07-15 15:26:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\13125_ZVW0WGA4F675\result\13125_ZVW0WGA4F675_02.jpg
+2026-07-15 15:26:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\13125_ZVW0WGA4F675\result\13125_ZVW0WGA4F675_04.jpg
+2026-07-15 15:26:25 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\13125_ZVW0WGA4F675\result.json
+2026-07-15 15:26:25 [信息] 返回响应: cmd=detect code=0 barcode=13125_ZVW0WGA4F675 judge=OK totalMs=544
+2026-07-15 15:26:26 [信息] 收到请求: {'cmd': 'detect', 'barcode': '89491_1PW7U758AKK1', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,89491_1PW7U758AKK1,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:26:26 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:26:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\89491_1PW7U758AKK1\raw\89491_1PW7U758AKK1_01.jpg
+2026-07-15 15:26:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\89491_1PW7U758AKK1\raw\89491_1PW7U758AKK1_03.jpg
+2026-07-15 15:26:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\89491_1PW7U758AKK1\raw\89491_1PW7U758AKK1_05.jpg
+2026-07-15 15:26:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\89491_1PW7U758AKK1\raw\89491_1PW7U758AKK1_02.jpg
+2026-07-15 15:26:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\89491_1PW7U758AKK1\raw\89491_1PW7U758AKK1_04.jpg
+2026-07-15 15:26:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\89491_1PW7U758AKK1\result\89491_1PW7U758AKK1_03.jpg
+2026-07-15 15:26:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\89491_1PW7U758AKK1\result\89491_1PW7U758AKK1_01.jpg
+2026-07-15 15:26:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\89491_1PW7U758AKK1\result\89491_1PW7U758AKK1_05.jpg
+2026-07-15 15:26:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\89491_1PW7U758AKK1\result\89491_1PW7U758AKK1_02.jpg
+2026-07-15 15:26:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\89491_1PW7U758AKK1\result\89491_1PW7U758AKK1_04.jpg
+2026-07-15 15:26:26 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\89491_1PW7U758AKK1\result.json
+2026-07-15 15:26:26 [信息] 返回响应: cmd=detect code=0 barcode=89491_1PW7U758AKK1 judge=OK totalMs=564
+2026-07-15 15:26:32 [信息] 收到请求: {'cmd': 'detect', 'barcode': '29937_OUV86YADFKUB', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,29937_OUV86YADFKUB,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:26:32 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:26:32 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\29937_OUV86YADFKUB\raw\29937_OUV86YADFKUB_05.jpg
+2026-07-15 15:26:32 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\29937_OUV86YADFKUB\raw\29937_OUV86YADFKUB_03.jpg
+2026-07-15 15:26:32 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\29937_OUV86YADFKUB\raw\29937_OUV86YADFKUB_01.jpg
+2026-07-15 15:26:32 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\29937_OUV86YADFKUB\raw\29937_OUV86YADFKUB_02.jpg
+2026-07-15 15:26:32 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\29937_OUV86YADFKUB\raw\29937_OUV86YADFKUB_04.jpg
+2026-07-15 15:26:32 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\29937_OUV86YADFKUB\result\29937_OUV86YADFKUB_03.jpg
+2026-07-15 15:26:32 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\29937_OUV86YADFKUB\result\29937_OUV86YADFKUB_05.jpg
+2026-07-15 15:26:32 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\29937_OUV86YADFKUB\result\29937_OUV86YADFKUB_01.jpg
+2026-07-15 15:26:33 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\29937_OUV86YADFKUB\result\29937_OUV86YADFKUB_02.jpg
+2026-07-15 15:26:33 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\29937_OUV86YADFKUB\result\29937_OUV86YADFKUB_04.jpg
+2026-07-15 15:26:33 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\29937_OUV86YADFKUB\result.json
+2026-07-15 15:26:33 [信息] 返回响应: cmd=detect code=0 barcode=29937_OUV86YADFKUB judge=OK totalMs=526
+2026-07-15 15:26:36 [信息] 收到请求: {'cmd': 'detect', 'barcode': '35813_1T2C22OQLMQC', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,35813_1T2C22OQLMQC,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:26:36 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:26:36 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\35813_1T2C22OQLMQC\raw\35813_1T2C22OQLMQC_01.jpg
+2026-07-15 15:26:36 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\35813_1T2C22OQLMQC\raw\35813_1T2C22OQLMQC_05.jpg
+2026-07-15 15:26:36 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\35813_1T2C22OQLMQC\raw\35813_1T2C22OQLMQC_03.jpg
+2026-07-15 15:26:36 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\35813_1T2C22OQLMQC\raw\35813_1T2C22OQLMQC_02.jpg
+2026-07-15 15:26:36 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\35813_1T2C22OQLMQC\raw\35813_1T2C22OQLMQC_04.jpg
+2026-07-15 15:26:36 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\35813_1T2C22OQLMQC\result\35813_1T2C22OQLMQC_03.jpg
+2026-07-15 15:26:36 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\35813_1T2C22OQLMQC\result\35813_1T2C22OQLMQC_01.jpg
+2026-07-15 15:26:36 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\35813_1T2C22OQLMQC\result\35813_1T2C22OQLMQC_05.jpg
+2026-07-15 15:26:36 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\35813_1T2C22OQLMQC\result\35813_1T2C22OQLMQC_04.jpg
+2026-07-15 15:26:36 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\35813_1T2C22OQLMQC\result\35813_1T2C22OQLMQC_02.jpg
+2026-07-15 15:26:36 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\35813_1T2C22OQLMQC\result.json
+2026-07-15 15:26:36 [信息] 返回响应: cmd=detect code=0 barcode=35813_1T2C22OQLMQC judge=OK totalMs=533
+2026-07-15 15:27:12 [信息] 系统启动中...
+2026-07-15 15:27:12 [信息] ==================================================
+2026-07-15 15:27:12 [信息] 当前配置:
+2026-07-15 15:27:12 [信息]   [服务器] host=127.0.0.1 port=5000
+2026-07-15 15:27:12 [信息]   [相机] type=mock
+2026-07-15 15:27:12 [信息]   [存储] output_root=./output
+2026-07-15 15:27:12 [信息]   [日志] dir=./logs level=INFO
+2026-07-15 15:27:12 [信息]   [模型] providers=['DmlExecutionProvider', 'CPUExecutionProvider']
+2026-07-15 15:27:12 [信息]     screw 模型: path=models/best_screw_n.onnx  input_size=1280  conf_threshold=0.4  iou_threshold=0.4
+2026-07-15 15:27:12 [信息]     other 模型: path=models/best_other.onnx  input_size=704  conf_threshold=0.4  iou_threshold=0.4
+2026-07-15 15:27:12 [信息] ==================================================
+2026-07-15 15:27:12 [信息] 初始化螺丝检测模型...
+2026-07-15 15:27:12 [信息] ONNX 模型加载成功 (providers=['DmlExecutionProvider', 'CPUExecutionProvider']): models/best_screw_n.onnx
+2026-07-15 15:27:12 [信息] 开始模型预热 (运行 5 次)...
+2026-07-15 15:27:13 [信息] 模型预热完成，耗时 300 ms
+2026-07-15 15:27:13 [信息] 初始化其他类检测模型...
+2026-07-15 15:27:13 [信息] ONNX 模型加载成功 (providers=['DmlExecutionProvider', 'CPUExecutionProvider']): models/best_other.onnx
+2026-07-15 15:27:13 [信息] 开始模型预热 (运行 5 次)...
+2026-07-15 15:27:13 [信息] 模型预热完成，耗时 125 ms
+2026-07-15 15:27:13 [信息] TCP 服务已启动，输入 q 并按回车退出。
+2026-07-15 15:27:13 [信息] TCP 服务启动: 127.0.0.1:5000
+2026-07-15 15:27:13 [信息] 客户端连接: ('127.0.0.1', 13250)
+2026-07-15 15:27:16 [信息] 收到请求: {'cmd': 'detect', 'barcode': '53849_AQ9NIE11W16K', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,53849_AQ9NIE11W16K,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:27:16 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:27:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\53849_AQ9NIE11W16K\raw\53849_AQ9NIE11W16K_05.jpg
+2026-07-15 15:27:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\53849_AQ9NIE11W16K\raw\53849_AQ9NIE11W16K_02.jpg
+2026-07-15 15:27:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\53849_AQ9NIE11W16K\raw\53849_AQ9NIE11W16K_03.jpg
+2026-07-15 15:27:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\53849_AQ9NIE11W16K\raw\53849_AQ9NIE11W16K_01.jpg
+2026-07-15 15:27:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\53849_AQ9NIE11W16K\raw\53849_AQ9NIE11W16K_04.jpg
+2026-07-15 15:27:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\53849_AQ9NIE11W16K\result\53849_AQ9NIE11W16K_03.jpg
+2026-07-15 15:27:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\53849_AQ9NIE11W16K\result\53849_AQ9NIE11W16K_02.jpg
+2026-07-15 15:27:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\53849_AQ9NIE11W16K\result\53849_AQ9NIE11W16K_01.jpg
+2026-07-15 15:27:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\53849_AQ9NIE11W16K\result\53849_AQ9NIE11W16K_05.jpg
+2026-07-15 15:27:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\53849_AQ9NIE11W16K\result\53849_AQ9NIE11W16K_04.jpg
+2026-07-15 15:27:16 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\53849_AQ9NIE11W16K\result.json
+2026-07-15 15:27:16 [信息] 返回响应: cmd=detect code=0 barcode=53849_AQ9NIE11W16K judge=OK totalMs=531
+2026-07-15 15:27:20 [信息] 收到请求: {'cmd': 'detect', 'barcode': '43344_8F808V2OT1QO', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,43344_8F808V2OT1QO,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:27:20 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:27:20 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\43344_8F808V2OT1QO\raw\43344_8F808V2OT1QO_05.jpg
+2026-07-15 15:27:20 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\43344_8F808V2OT1QO\raw\43344_8F808V2OT1QO_01.jpg
+2026-07-15 15:27:20 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\43344_8F808V2OT1QO\raw\43344_8F808V2OT1QO_03.jpg
+2026-07-15 15:27:20 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\43344_8F808V2OT1QO\raw\43344_8F808V2OT1QO_02.jpg
+2026-07-15 15:27:20 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\43344_8F808V2OT1QO\raw\43344_8F808V2OT1QO_04.jpg
+2026-07-15 15:27:21 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\43344_8F808V2OT1QO\result\43344_8F808V2OT1QO_03.jpg
+2026-07-15 15:27:21 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\43344_8F808V2OT1QO\result\43344_8F808V2OT1QO_05.jpg
+2026-07-15 15:27:21 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\43344_8F808V2OT1QO\result\43344_8F808V2OT1QO_01.jpg
+2026-07-15 15:27:21 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\43344_8F808V2OT1QO\result\43344_8F808V2OT1QO_04.jpg
+2026-07-15 15:27:21 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\43344_8F808V2OT1QO\result\43344_8F808V2OT1QO_02.jpg
+2026-07-15 15:27:21 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\43344_8F808V2OT1QO\result.json
+2026-07-15 15:27:21 [信息] 返回响应: cmd=detect code=0 barcode=43344_8F808V2OT1QO judge=OK totalMs=494
+2026-07-15 15:27:24 [信息] 收到请求: {'cmd': 'detect', 'barcode': '57268_GQ9GEIJYKRAQ', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,57268_GQ9GEIJYKRAQ,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:27:24 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:27:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\57268_GQ9GEIJYKRAQ\raw\57268_GQ9GEIJYKRAQ_01.jpg
+2026-07-15 15:27:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\57268_GQ9GEIJYKRAQ\raw\57268_GQ9GEIJYKRAQ_02.jpg
+2026-07-15 15:27:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\57268_GQ9GEIJYKRAQ\raw\57268_GQ9GEIJYKRAQ_05.jpg
+2026-07-15 15:27:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\57268_GQ9GEIJYKRAQ\raw\57268_GQ9GEIJYKRAQ_03.jpg
+2026-07-15 15:27:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\57268_GQ9GEIJYKRAQ\raw\57268_GQ9GEIJYKRAQ_04.jpg
+2026-07-15 15:27:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\57268_GQ9GEIJYKRAQ\result\57268_GQ9GEIJYKRAQ_03.jpg
+2026-07-15 15:27:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\57268_GQ9GEIJYKRAQ\result\57268_GQ9GEIJYKRAQ_01.jpg
+2026-07-15 15:27:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\57268_GQ9GEIJYKRAQ\result\57268_GQ9GEIJYKRAQ_05.jpg
+2026-07-15 15:27:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\57268_GQ9GEIJYKRAQ\result\57268_GQ9GEIJYKRAQ_02.jpg
+2026-07-15 15:27:25 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\57268_GQ9GEIJYKRAQ\result\57268_GQ9GEIJYKRAQ_04.jpg
+2026-07-15 15:27:25 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\57268_GQ9GEIJYKRAQ\result.json
+2026-07-15 15:27:25 [信息] 返回响应: cmd=detect code=0 barcode=57268_GQ9GEIJYKRAQ judge=OK totalMs=517
+2026-07-15 15:27:28 [信息] 收到请求: {'cmd': 'detect', 'barcode': '95450_STDUH6OE744U', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,95450_STDUH6OE744U,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:27:28 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:27:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95450_STDUH6OE744U\raw\95450_STDUH6OE744U_02.jpg
+2026-07-15 15:27:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95450_STDUH6OE744U\raw\95450_STDUH6OE744U_01.jpg
+2026-07-15 15:27:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95450_STDUH6OE744U\raw\95450_STDUH6OE744U_05.jpg
+2026-07-15 15:27:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95450_STDUH6OE744U\raw\95450_STDUH6OE744U_03.jpg
+2026-07-15 15:27:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95450_STDUH6OE744U\raw\95450_STDUH6OE744U_04.jpg
+2026-07-15 15:27:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95450_STDUH6OE744U\result\95450_STDUH6OE744U_03.jpg
+2026-07-15 15:27:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95450_STDUH6OE744U\result\95450_STDUH6OE744U_05.jpg
+2026-07-15 15:27:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95450_STDUH6OE744U\result\95450_STDUH6OE744U_01.jpg
+2026-07-15 15:27:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95450_STDUH6OE744U\result\95450_STDUH6OE744U_02.jpg
+2026-07-15 15:27:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95450_STDUH6OE744U\result\95450_STDUH6OE744U_04.jpg
+2026-07-15 15:27:28 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\95450_STDUH6OE744U\result.json
+2026-07-15 15:27:28 [信息] 返回响应: cmd=detect code=0 barcode=95450_STDUH6OE744U judge=OK totalMs=500
+2026-07-15 15:27:41 [信息] 收到请求: {'cmd': 'detect', 'barcode': '11577_MYB0G0KV3TD2', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,11577_MYB0G0KV3TD2,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:27:41 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:27:42 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\11577_MYB0G0KV3TD2\raw\11577_MYB0G0KV3TD2_01.jpg
+2026-07-15 15:27:42 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\11577_MYB0G0KV3TD2\raw\11577_MYB0G0KV3TD2_05.jpg
+2026-07-15 15:27:42 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\11577_MYB0G0KV3TD2\raw\11577_MYB0G0KV3TD2_02.jpg
+2026-07-15 15:27:42 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\11577_MYB0G0KV3TD2\raw\11577_MYB0G0KV3TD2_03.jpg
+2026-07-15 15:27:42 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\11577_MYB0G0KV3TD2\raw\11577_MYB0G0KV3TD2_04.jpg
+2026-07-15 15:27:42 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\11577_MYB0G0KV3TD2\result\11577_MYB0G0KV3TD2_03.jpg
+2026-07-15 15:27:42 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\11577_MYB0G0KV3TD2\result\11577_MYB0G0KV3TD2_01.jpg
+2026-07-15 15:27:42 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\11577_MYB0G0KV3TD2\result\11577_MYB0G0KV3TD2_05.jpg
+2026-07-15 15:27:42 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\11577_MYB0G0KV3TD2\result\11577_MYB0G0KV3TD2_02.jpg
+2026-07-15 15:27:42 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\11577_MYB0G0KV3TD2\result\11577_MYB0G0KV3TD2_04.jpg
+2026-07-15 15:27:42 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\11577_MYB0G0KV3TD2\result.json
+2026-07-15 15:27:42 [信息] 返回响应: cmd=detect code=0 barcode=11577_MYB0G0KV3TD2 judge=OK totalMs=587
+2026-07-15 15:27:44 [信息] 收到请求: {'cmd': 'detect', 'barcode': '85915_X06NKS09E5T7', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,85915_X06NKS09E5T7,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:27:44 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:27:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85915_X06NKS09E5T7\raw\85915_X06NKS09E5T7_01.jpg
+2026-07-15 15:27:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85915_X06NKS09E5T7\raw\85915_X06NKS09E5T7_02.jpg
+2026-07-15 15:27:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85915_X06NKS09E5T7\raw\85915_X06NKS09E5T7_05.jpg
+2026-07-15 15:27:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85915_X06NKS09E5T7\raw\85915_X06NKS09E5T7_03.jpg
+2026-07-15 15:27:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85915_X06NKS09E5T7\raw\85915_X06NKS09E5T7_04.jpg
+2026-07-15 15:27:44 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85915_X06NKS09E5T7\result\85915_X06NKS09E5T7_03.jpg
+2026-07-15 15:27:45 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85915_X06NKS09E5T7\result\85915_X06NKS09E5T7_01.jpg
+2026-07-15 15:27:45 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85915_X06NKS09E5T7\result\85915_X06NKS09E5T7_05.jpg
+2026-07-15 15:27:45 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85915_X06NKS09E5T7\result\85915_X06NKS09E5T7_02.jpg
+2026-07-15 15:27:45 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85915_X06NKS09E5T7\result\85915_X06NKS09E5T7_04.jpg
+2026-07-15 15:27:45 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\85915_X06NKS09E5T7\result.json
+2026-07-15 15:27:45 [信息] 返回响应: cmd=detect code=0 barcode=85915_X06NKS09E5T7 judge=OK totalMs=592
+2026-07-15 15:27:47 [信息] 收到请求: {'cmd': 'detect', 'barcode': '37036_QYFXL7R6EY78', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,37036_QYFXL7R6EY78,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:27:47 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:27:47 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\37036_QYFXL7R6EY78\raw\37036_QYFXL7R6EY78_01.jpg
+2026-07-15 15:27:47 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\37036_QYFXL7R6EY78\raw\37036_QYFXL7R6EY78_05.jpg
+2026-07-15 15:27:47 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\37036_QYFXL7R6EY78\raw\37036_QYFXL7R6EY78_02.jpg
+2026-07-15 15:27:47 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\37036_QYFXL7R6EY78\raw\37036_QYFXL7R6EY78_03.jpg
+2026-07-15 15:27:47 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\37036_QYFXL7R6EY78\raw\37036_QYFXL7R6EY78_04.jpg
+2026-07-15 15:27:47 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\37036_QYFXL7R6EY78\result\37036_QYFXL7R6EY78_03.jpg
+2026-07-15 15:27:48 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\37036_QYFXL7R6EY78\result\37036_QYFXL7R6EY78_01.jpg
+2026-07-15 15:27:48 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\37036_QYFXL7R6EY78\result\37036_QYFXL7R6EY78_05.jpg
+2026-07-15 15:27:48 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\37036_QYFXL7R6EY78\result\37036_QYFXL7R6EY78_02.jpg
+2026-07-15 15:27:48 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\37036_QYFXL7R6EY78\result\37036_QYFXL7R6EY78_04.jpg
+2026-07-15 15:27:48 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\37036_QYFXL7R6EY78\result.json
+2026-07-15 15:27:48 [信息] 返回响应: cmd=detect code=0 barcode=37036_QYFXL7R6EY78 judge=OK totalMs=552
+2026-07-15 15:27:50 [信息] 收到请求: {'cmd': 'detect', 'barcode': '47657_1PCYI7ZMDQ4N', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,47657_1PCYI7ZMDQ4N,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:27:50 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:27:51 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\47657_1PCYI7ZMDQ4N\raw\47657_1PCYI7ZMDQ4N_05.jpg
+2026-07-15 15:27:51 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\47657_1PCYI7ZMDQ4N\raw\47657_1PCYI7ZMDQ4N_01.jpg
+2026-07-15 15:27:51 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\47657_1PCYI7ZMDQ4N\raw\47657_1PCYI7ZMDQ4N_02.jpg
+2026-07-15 15:27:51 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\47657_1PCYI7ZMDQ4N\raw\47657_1PCYI7ZMDQ4N_03.jpg
+2026-07-15 15:27:51 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\47657_1PCYI7ZMDQ4N\raw\47657_1PCYI7ZMDQ4N_04.jpg
+2026-07-15 15:27:51 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\47657_1PCYI7ZMDQ4N\result\47657_1PCYI7ZMDQ4N_03.jpg
+2026-07-15 15:27:51 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\47657_1PCYI7ZMDQ4N\result\47657_1PCYI7ZMDQ4N_05.jpg
+2026-07-15 15:27:51 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\47657_1PCYI7ZMDQ4N\result\47657_1PCYI7ZMDQ4N_01.jpg
+2026-07-15 15:27:51 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\47657_1PCYI7ZMDQ4N\result\47657_1PCYI7ZMDQ4N_02.jpg
+2026-07-15 15:27:51 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\47657_1PCYI7ZMDQ4N\result\47657_1PCYI7ZMDQ4N_04.jpg
+2026-07-15 15:27:51 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\47657_1PCYI7ZMDQ4N\result.json
+2026-07-15 15:27:51 [信息] 返回响应: cmd=detect code=0 barcode=47657_1PCYI7ZMDQ4N judge=OK totalMs=532
+2026-07-15 15:27:54 [信息] 收到请求: {'cmd': 'detect', 'barcode': '16764_MHK5OJH9WSPO', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,16764_MHK5OJH9WSPO,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:27:54 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:27:54 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16764_MHK5OJH9WSPO\raw\16764_MHK5OJH9WSPO_02.jpg
+2026-07-15 15:27:54 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16764_MHK5OJH9WSPO\raw\16764_MHK5OJH9WSPO_05.jpg
+2026-07-15 15:27:54 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16764_MHK5OJH9WSPO\raw\16764_MHK5OJH9WSPO_03.jpg
+2026-07-15 15:27:54 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16764_MHK5OJH9WSPO\raw\16764_MHK5OJH9WSPO_01.jpg
+2026-07-15 15:27:54 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16764_MHK5OJH9WSPO\raw\16764_MHK5OJH9WSPO_04.jpg
+2026-07-15 15:27:54 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16764_MHK5OJH9WSPO\result\16764_MHK5OJH9WSPO_03.jpg
+2026-07-15 15:27:54 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16764_MHK5OJH9WSPO\result\16764_MHK5OJH9WSPO_05.jpg
+2026-07-15 15:27:54 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16764_MHK5OJH9WSPO\result\16764_MHK5OJH9WSPO_01.jpg
+2026-07-15 15:27:54 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16764_MHK5OJH9WSPO\result\16764_MHK5OJH9WSPO_02.jpg
+2026-07-15 15:27:54 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16764_MHK5OJH9WSPO\result\16764_MHK5OJH9WSPO_04.jpg
+2026-07-15 15:27:54 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\16764_MHK5OJH9WSPO\result.json
+2026-07-15 15:27:54 [信息] 返回响应: cmd=detect code=0 barcode=16764_MHK5OJH9WSPO judge=OK totalMs=534
+2026-07-15 15:27:56 [信息] 收到请求: {'cmd': 'detect', 'barcode': '45709_6ZR9GH9PCEPG', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,45709_6ZR9GH9PCEPG,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:27:56 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:27:56 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45709_6ZR9GH9PCEPG\raw\45709_6ZR9GH9PCEPG_01.jpg
+2026-07-15 15:27:56 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45709_6ZR9GH9PCEPG\raw\45709_6ZR9GH9PCEPG_05.jpg
+2026-07-15 15:27:56 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45709_6ZR9GH9PCEPG\raw\45709_6ZR9GH9PCEPG_03.jpg
+2026-07-15 15:27:56 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45709_6ZR9GH9PCEPG\raw\45709_6ZR9GH9PCEPG_02.jpg
+2026-07-15 15:27:56 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45709_6ZR9GH9PCEPG\raw\45709_6ZR9GH9PCEPG_04.jpg
+2026-07-15 15:27:56 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45709_6ZR9GH9PCEPG\result\45709_6ZR9GH9PCEPG_03.jpg
+2026-07-15 15:27:56 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45709_6ZR9GH9PCEPG\result\45709_6ZR9GH9PCEPG_01.jpg
+2026-07-15 15:27:57 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45709_6ZR9GH9PCEPG\result\45709_6ZR9GH9PCEPG_05.jpg
+2026-07-15 15:27:57 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45709_6ZR9GH9PCEPG\result\45709_6ZR9GH9PCEPG_04.jpg
+2026-07-15 15:27:57 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45709_6ZR9GH9PCEPG\result\45709_6ZR9GH9PCEPG_02.jpg
+2026-07-15 15:27:57 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\45709_6ZR9GH9PCEPG\result.json
+2026-07-15 15:27:57 [信息] 返回响应: cmd=detect code=0 barcode=45709_6ZR9GH9PCEPG judge=OK totalMs=524
+2026-07-15 15:27:58 [信息] 收到请求: {'cmd': 'detect', 'barcode': '96467_3HG45LMILXQW', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,96467_3HG45LMILXQW,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:27:58 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:27:58 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\96467_3HG45LMILXQW\raw\96467_3HG45LMILXQW_05.jpg
+2026-07-15 15:27:58 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\96467_3HG45LMILXQW\raw\96467_3HG45LMILXQW_02.jpg
+2026-07-15 15:27:58 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\96467_3HG45LMILXQW\raw\96467_3HG45LMILXQW_01.jpg
+2026-07-15 15:27:59 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\96467_3HG45LMILXQW\raw\96467_3HG45LMILXQW_03.jpg
+2026-07-15 15:27:59 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\96467_3HG45LMILXQW\raw\96467_3HG45LMILXQW_04.jpg
+2026-07-15 15:27:59 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\96467_3HG45LMILXQW\result\96467_3HG45LMILXQW_03.jpg
+2026-07-15 15:27:59 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\96467_3HG45LMILXQW\result\96467_3HG45LMILXQW_05.jpg
+2026-07-15 15:27:59 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\96467_3HG45LMILXQW\result\96467_3HG45LMILXQW_01.jpg
+2026-07-15 15:27:59 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\96467_3HG45LMILXQW\result\96467_3HG45LMILXQW_02.jpg
+2026-07-15 15:27:59 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\96467_3HG45LMILXQW\result\96467_3HG45LMILXQW_04.jpg
+2026-07-15 15:27:59 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\96467_3HG45LMILXQW\result.json
+2026-07-15 15:27:59 [信息] 返回响应: cmd=detect code=0 barcode=96467_3HG45LMILXQW judge=OK totalMs=511
+2026-07-15 15:28:00 [信息] 收到请求: {'cmd': 'detect', 'barcode': '70410_L9XGVQ37KAFB', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,70410_L9XGVQ37KAFB,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:28:00 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:28:00 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\70410_L9XGVQ37KAFB\raw\70410_L9XGVQ37KAFB_01.jpg
+2026-07-15 15:28:00 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\70410_L9XGVQ37KAFB\raw\70410_L9XGVQ37KAFB_02.jpg
+2026-07-15 15:28:00 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\70410_L9XGVQ37KAFB\raw\70410_L9XGVQ37KAFB_05.jpg
+2026-07-15 15:28:00 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\70410_L9XGVQ37KAFB\raw\70410_L9XGVQ37KAFB_03.jpg
+2026-07-15 15:28:00 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\70410_L9XGVQ37KAFB\raw\70410_L9XGVQ37KAFB_04.jpg
+2026-07-15 15:28:00 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\70410_L9XGVQ37KAFB\result\70410_L9XGVQ37KAFB_03.jpg
+2026-07-15 15:28:01 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\70410_L9XGVQ37KAFB\result\70410_L9XGVQ37KAFB_01.jpg
+2026-07-15 15:28:01 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\70410_L9XGVQ37KAFB\result\70410_L9XGVQ37KAFB_05.jpg
+2026-07-15 15:28:01 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\70410_L9XGVQ37KAFB\result\70410_L9XGVQ37KAFB_02.jpg
+2026-07-15 15:28:01 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\70410_L9XGVQ37KAFB\result\70410_L9XGVQ37KAFB_04.jpg
+2026-07-15 15:28:01 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\70410_L9XGVQ37KAFB\result.json
+2026-07-15 15:28:01 [信息] 返回响应: cmd=detect code=0 barcode=70410_L9XGVQ37KAFB judge=OK totalMs=540
+2026-07-15 15:28:16 [信息] 收到请求: {'cmd': 'detect', 'barcode': '52577_GKM8KP0BON6S', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,52577_GKM8KP0BON6S,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:28:16 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:28:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\52577_GKM8KP0BON6S\raw\52577_GKM8KP0BON6S_01.jpg
+2026-07-15 15:28:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\52577_GKM8KP0BON6S\raw\52577_GKM8KP0BON6S_05.jpg
+2026-07-15 15:28:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\52577_GKM8KP0BON6S\raw\52577_GKM8KP0BON6S_03.jpg
+2026-07-15 15:28:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\52577_GKM8KP0BON6S\raw\52577_GKM8KP0BON6S_02.jpg
+2026-07-15 15:28:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\52577_GKM8KP0BON6S\raw\52577_GKM8KP0BON6S_04.jpg
+2026-07-15 15:28:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\52577_GKM8KP0BON6S\result\52577_GKM8KP0BON6S_03.jpg
+2026-07-15 15:28:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\52577_GKM8KP0BON6S\result\52577_GKM8KP0BON6S_01.jpg
+2026-07-15 15:28:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\52577_GKM8KP0BON6S\result\52577_GKM8KP0BON6S_05.jpg
+2026-07-15 15:28:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\52577_GKM8KP0BON6S\result\52577_GKM8KP0BON6S_02.jpg
+2026-07-15 15:28:16 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\52577_GKM8KP0BON6S\result\52577_GKM8KP0BON6S_04.jpg
+2026-07-15 15:28:16 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\52577_GKM8KP0BON6S\result.json
+2026-07-15 15:28:16 [信息] 返回响应: cmd=detect code=0 barcode=52577_GKM8KP0BON6S judge=OK totalMs=508
+2026-07-15 15:28:26 [信息] 收到请求: {'cmd': 'detect', 'barcode': '92281_LRYRLS9EG050', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,92281_LRYRLS9EG050,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:28:26 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:28:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\92281_LRYRLS9EG050\raw\92281_LRYRLS9EG050_01.jpg
+2026-07-15 15:28:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\92281_LRYRLS9EG050\raw\92281_LRYRLS9EG050_02.jpg
+2026-07-15 15:28:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\92281_LRYRLS9EG050\raw\92281_LRYRLS9EG050_05.jpg
+2026-07-15 15:28:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\92281_LRYRLS9EG050\raw\92281_LRYRLS9EG050_04.jpg
+2026-07-15 15:28:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\92281_LRYRLS9EG050\raw\92281_LRYRLS9EG050_03.jpg
+2026-07-15 15:28:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\92281_LRYRLS9EG050\result\92281_LRYRLS9EG050_03.jpg
+2026-07-15 15:28:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\92281_LRYRLS9EG050\result\92281_LRYRLS9EG050_01.jpg
+2026-07-15 15:28:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\92281_LRYRLS9EG050\result\92281_LRYRLS9EG050_05.jpg
+2026-07-15 15:28:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\92281_LRYRLS9EG050\result\92281_LRYRLS9EG050_02.jpg
+2026-07-15 15:28:26 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\92281_LRYRLS9EG050\result\92281_LRYRLS9EG050_04.jpg
+2026-07-15 15:28:26 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\92281_LRYRLS9EG050\result.json
+2026-07-15 15:28:26 [信息] 返回响应: cmd=detect code=0 barcode=92281_LRYRLS9EG050 judge=OK totalMs=471
+2026-07-15 15:28:28 [信息] 收到请求: {'cmd': 'detect', 'barcode': '28069_7GM3QETRJOI7', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,28069_7GM3QETRJOI7,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:28:28 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:28:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\28069_7GM3QETRJOI7\raw\28069_7GM3QETRJOI7_05.jpg
+2026-07-15 15:28:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\28069_7GM3QETRJOI7\raw\28069_7GM3QETRJOI7_01.jpg
+2026-07-15 15:28:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\28069_7GM3QETRJOI7\raw\28069_7GM3QETRJOI7_03.jpg
+2026-07-15 15:28:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\28069_7GM3QETRJOI7\raw\28069_7GM3QETRJOI7_02.jpg
+2026-07-15 15:28:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\28069_7GM3QETRJOI7\raw\28069_7GM3QETRJOI7_04.jpg
+2026-07-15 15:28:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\28069_7GM3QETRJOI7\result\28069_7GM3QETRJOI7_03.jpg
+2026-07-15 15:28:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\28069_7GM3QETRJOI7\result\28069_7GM3QETRJOI7_05.jpg
+2026-07-15 15:28:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\28069_7GM3QETRJOI7\result\28069_7GM3QETRJOI7_01.jpg
+2026-07-15 15:28:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\28069_7GM3QETRJOI7\result\28069_7GM3QETRJOI7_04.jpg
+2026-07-15 15:28:28 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\28069_7GM3QETRJOI7\result\28069_7GM3QETRJOI7_02.jpg
+2026-07-15 15:28:28 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\28069_7GM3QETRJOI7\result.json
+2026-07-15 15:28:28 [信息] 返回响应: cmd=detect code=0 barcode=28069_7GM3QETRJOI7 judge=OK totalMs=469
+2026-07-15 15:28:30 [信息] 收到请求: {'cmd': 'detect', 'barcode': '54404_LV03H95FVA7M', 'saveDir': 'D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output', 'raw': 'T0,54404_LV03H95FVA7M,D:\\MyWork\\Ph.D\\空调外机检测\\vision_system\\output'}
+2026-07-15 15:28:30 [信息] 使用指定存图目录: D:\MyWork\Ph.D\空调外机检测\vision_system\output
+2026-07-15 15:28:30 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\54404_LV03H95FVA7M\raw\54404_LV03H95FVA7M_02.jpg
+2026-07-15 15:28:30 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\54404_LV03H95FVA7M\raw\54404_LV03H95FVA7M_05.jpg
+2026-07-15 15:28:30 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\54404_LV03H95FVA7M\raw\54404_LV03H95FVA7M_03.jpg
+2026-07-15 15:28:30 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\54404_LV03H95FVA7M\raw\54404_LV03H95FVA7M_01.jpg
+2026-07-15 15:28:30 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\54404_LV03H95FVA7M\raw\54404_LV03H95FVA7M_04.jpg
+2026-07-15 15:28:30 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\54404_LV03H95FVA7M\result\54404_LV03H95FVA7M_03.jpg
+2026-07-15 15:28:30 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\54404_LV03H95FVA7M\result\54404_LV03H95FVA7M_01.jpg
+2026-07-15 15:28:30 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\54404_LV03H95FVA7M\result\54404_LV03H95FVA7M_05.jpg
+2026-07-15 15:28:30 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\54404_LV03H95FVA7M\result\54404_LV03H95FVA7M_02.jpg
+2026-07-15 15:28:30 [信息] 图片已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\54404_LV03H95FVA7M\result\54404_LV03H95FVA7M_04.jpg
+2026-07-15 15:28:30 [信息] JSON 已保存: D:\MyWork\Ph.D\空调外机检测\vision_system\output\20260715\54404_LV03H95FVA7M\result.json
+2026-07-15 15:28:30 [信息] 返回响应: cmd=detect code=0 barcode=54404_LV03H95FVA7M judge=OK totalMs=468
