@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>空调外机视觉检测系统框架图</title>
+<style>
+  :root {
+    --page: #f3f6fb;
+    --ink: #142033;
+    --muted: #64748b;
+    --blue: #2563eb;
+    --green: #059669;
+    --amber: #d97706;
+    --red: #dc2626;
+    --violet: #7c3aed;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 18px;
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  }
+
+  .stage {
+    width: 1600px;
+    margin: 0 auto;
+  }
+
+  .slide {
+    width: 1600px;
+    height: 900px;
+    overflow: hidden;
+    border: 1px solid #d7dee9;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 22px 48px rgba(31, 45, 61, 0.14);
+  }
+
+  svg {
+    display: block;
+    width: 1600px;
+    height: 900px;
+  }
+
+  .title {
+    font-size: 30px;
+    font-weight: 800;
+    fill: #142033;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    fill: #64748b;
+  }
+
+  .layer-title {
+    font-size: 19px;
+    font-weight: 800;
+  }
+
+  .layer-sub {
+    font-size: 13px;
+    fill: #64748b;
+  }
+
+  .node-title {
+    font-size: 17px;
+    font-weight: 800;
+    fill: #111827;
+  }
+
+  .node-sub {
+    font-size: 13px;
+    fill: #475569;
+  }
+
+  .node-note {
+    font-size: 12px;
+    fill: #64748b;
+  }
+
+  .small {
+    font-size: 11px;
+    fill: #64748b;
+  }
+
+  .flow-label {
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  @media print {
+    @page {
+      size: 16in 9in landscape;
+      margin: 0;
+    }
+
+    body {
+      padding: 0;
+      background: #fff;
+    }
+
+    .stage,
+    .slide,
+    svg {
+      width: 100vw;
+      height: 100vh;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="slide" aria-label="空调外机视觉检测系统框架图">
+    <svg viewBox="0 0 1600 900" role="img" aria-labelledby="svgTitle svgDesc" xmlns="http://www.w3.org/2000/svg">
+      <title id="svgTitle">空调外机视觉检测系统框架图</title>
+      <desc id="svgDesc">横版16比9系统框架图，展示外部交互、网络通信、核心业务、存储和基础设施。</desc>
+
+      <defs>
+        <filter id="shadow" x="-10%" y="-12%" width="120%" height="130%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.13"/>
+        </filter>
+
+        <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#2563eb"/>
+        </marker>
+        <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#059669"/>
+        </marker>
+        <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#d97706"/>
+        </marker>
+        <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#dc2626"/>
+        </marker>
+        <marker id="arrowViolet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 Z" fill="#7c3aed"/>
+        </marker>
+      </defs>
+
+      <rect x="0" y="0" width="1600" height="900" rx="8" fill="#ffffff"/>
+
+      <text class="title" x="800" y="44" text-anchor="middle">空调外机视觉检测系统框架图</text>
+      <text class="subtitle" x="800" y="70" text-anchor="middle">五相机并行采集 + YOLO ONNX 推理 + 相机2倒片面积检测 + 规则判定 + TCP / JSON 结果闭环</text>
+
+      <!-- Layer backgrounds -->
+      <rect x="38" y="104" width="230" height="646" rx="18" fill="#fff7ed" stroke="#f2c47b" stroke-width="2"/>
+      <rect x="290" y="104" width="255" height="646" rx="18" fill="#eff6ff" stroke="#bfdbfe" stroke-width="2"/>
+      <rect x="570" y="104" width="555" height="646" rx="18" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="2"/>
+      <rect x="1150" y="104" width="220" height="646" rx="18" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="2"/>
+      <rect x="1392" y="104" width="170" height="646" rx="18" fill="#fff1f2" stroke="#fecdd3" stroke-width="2"/>
+      <rect x="38" y="770" width="1524" height="86" rx="18" fill="#f8fafc" stroke="#d8e0ea" stroke-width="2"/>
+
+      <text class="layer-title" x="68" y="138" fill="#b45309">外部交互层</text>
+      <text class="layer-sub" x="68" y="162">产线指令与结果显示</text>
+      <text class="layer-title" x="320" y="138" fill="#1d4ed8">网络通信层</text>
+      <text class="layer-sub" x="320" y="162">TCP协议与报文解析</text>
+      <text class="layer-title" x="600" y="138" fill="#047857">核心业务层</text>
+      <text class="layer-sub" x="600" y="162">采集、推理、判定、图像处理</text>
+      <text class="layer-title" x="1180" y="138" fill="#6d28d9">存储层</text>
+      <text class="layer-sub" x="1180" y="162">图片与JSON追溯</text>
+      <text class="layer-title" x="1422" y="138" fill="#b91c1c">结果回传</text>
+      <text class="layer-sub" x="1422" y="162">PLC / 上位机联动</text>
+      <text class="layer-title" x="68" y="804" fill="#475569">基础设施层</text>
+      <text class="layer-sub" x="68" y="828">配置、日志、计时、Mock与Benchmark工具支撑全流程运行</text>
+
+      <!-- External -->
+      <g filter="url(#shadow)">
+        <rect x="72" y="238" width="160" height="88" rx="10" fill="#fff" stroke="#d97706" stroke-width="1.7"/>
+        <text class="node-title" x="152" y="268" text-anchor="middle">上位机 / PLC</text>
+        <text class="node-sub" x="152" y="292" text-anchor="middle">发送 T0 / PW</text>
+        <text class="node-note" x="152" y="312" text-anchor="middle">条码与工位信息</text>
+      </g>
+
+      <g filter="url(#shadow)">
+        <rect x="72" y="470" width="160" height="92" rx="10" fill="#fff" stroke="#d97706" stroke-width="1.7"/>
+        <text class="node-title" x="152" y="500" text-anchor="middle">触控界面</text>
+        <text class="node-sub" x="152" y="524" text-anchor="middle">预览 / 检测</text>
+        <text class="node-note" x="152" y="544" text-anchor="middle">OK / NG 展示</text>
+      </g>
+
+      <!-- Network -->
+      <g filter="url(#shadow)">
+        <rect x="324" y="226" width="186" height="92" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.7"/>
+        <text class="node-title" x="417" y="256" text-anchor="middle">TCPServer</text>
+        <text class="node-sub" x="417" y="280" text-anchor="middle">tcp_server.py</text>
+        <text class="node-note" x="417" y="300" text-anchor="middle">监听 :5000 / 收发报文</text>
+      </g>
+
+      <g filter="url(#shadow)">
+        <rect x="324" y="430" width="186" height="98" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.7"/>
+        <text class="node-title" x="417" y="460" text-anchor="middle">MessageHandler</text>
+        <text class="node-sub" x="417" y="484" text-anchor="middle">message_handler.py</text>
+        <text class="node-note" x="417" y="504" text-anchor="middle">解析指令 / 组织响应</text>
+      </g>
+
+      <g filter="url(#shadow)">
+        <rect x="324" y="610" width="186" height="84" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text class="node-title" x="417" y="640" text-anchor="middle">config.yaml</text>
+        <text class="node-sub" x="417" y="664" text-anchor="middle">相机 / 模型 / 规则</text>
+        <text class="node-note" x="417" y="684" text-anchor="middle">倒片 enabled / ng_area</text>
+      </g>
+
+      <!-- Core service -->
+      <g filter="url(#shadow)">
+        <rect x="618" y="198" width="202" height="82" rx="10" fill="#fff" stroke="#059669" stroke-width="1.8"/>
+        <text class="node-title" x="719" y="228" text-anchor="middle">DetectService</text>
+        <text class="node-sub" x="719" y="252" text-anchor="middle">detect_service.py</text>
+        <text class="node-note" x="719" y="270" text-anchor="middle">统一调度检测流程</text>
+      </g>
+
+      <g filter="url(#shadow)">
+        <rect x="610" y="336" width="102" height="86" rx="10" fill="#fff" stroke="#059669" stroke-width="1.4"/>
+        <text class="node-title" x="661" y="366" text-anchor="middle">相机1</text>
+        <text class="node-sub" x="661" y="388" text-anchor="middle">正面</text>
+        <text class="node-note" x="661" y="408" text-anchor="middle">商标 / 螺钉</text>
+      </g>
+
+      <g filter="url(#shadow)">
+        <rect x="724" y="336" width="102" height="86" rx="10" fill="#fff" stroke="#059669" stroke-width="1.4"/>
+        <text class="node-title" x="775" y="366" text-anchor="middle">相机2</text>
+        <text class="node-sub" x="775" y="388" text-anchor="middle">背面</text>
+        <text class="node-note" x="775" y="408" text-anchor="middle">螺钉 / 温控开关</text>
+      </g>
+
+      <g filter="url(#shadow)">
+        <rect x="838" y="336" width="102" height="86" rx="10" fill="#fffdf5" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <text class="node-title" x="889" y="366" text-anchor="middle">相机3</text>
+        <text class="node-sub" x="889" y="388" text-anchor="middle">顶部</text>
+        <text class="node-note" x="889" y="408" text-anchor="middle">仅存图</text>
+      </g>
+
+      <g filter="url(#shadow)">
+        <rect x="952" y="336" width="102" height="86" rx="10" fill="#fff" stroke="#059669" stroke-width="1.4"/>
+        <text class="node-title" x="1003" y="366" text-anchor="middle">相机4</text>
+        <text class="node-sub" x="1003" y="388" text-anchor="middle">左侧</text>
+        <text class="node-note" x="1003" y="408" text-anchor="middle">螺钉</text>
+      </g>
+
+      <g filter="url(#shadow)">
+        <rect x="1066" y="336" width="102" height="86" rx="10" fill="#fff" stroke="#059669" stroke-width="1.4"/>
+        <text class="node-title" x="1117" y="366" text-anchor="middle">相机5</text>
+        <text class="node-sub" x="1117" y="388" text-anchor="middle">右侧</text>
+        <text class="node-note" x="1117" y="408" text-anchor="middle">螺钉 / 铭牌</text>
+      </g>
+
+      <g filter="url(#shadow)">
+        <rect x="618" y="522" width="178" height="96" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.7"/>
+        <text class="node-title" x="707" y="552" text-anchor="middle">YOLO ONNX</text>
+        <text class="node-sub" x="707" y="576" text-anchor="middle">yolo_onnx_detector.py</text>
+        <text class="node-note" x="707" y="596" text-anchor="middle">目标框 / 类别 / 置信度</text>
+      </g>
+
+      <g filter="url(#shadow)">
+        <rect x="814" y="522" width="168" height="96" rx="10" fill="#fff" stroke="#dc2626" stroke-width="1.7"/>
+        <text class="node-title" x="898" y="552" text-anchor="middle">倒片检测</text>
+        <text class="node-sub" x="898" y="576" text-anchor="middle">仅相机2启用</text>
+        <text class="node-note" x="898" y="596" text-anchor="middle">面积达到 ng_area 判NG</text>
+      </g>
+
+      <g filter="url(#shadow)">
+        <rect x="1000" y="522" width="142" height="96" rx="10" fill="#fff" stroke="#dc2626" stroke-width="1.7"/>
+        <text class="node-title" x="1071" y="552" text-anchor="middle">Judge</text>
+        <text class="node-sub" x="1071" y="576" text-anchor="middle">规则判定</text>
+        <text class="node-note" x="1071" y="596" text-anchor="middle">OK / NG 汇总</text>
+      </g>
+
+      <!-- Storage -->
+      <g filter="url(#shadow)">
+        <rect x="1186" y="244" width="148" height="92" rx="10" fill="#fff" stroke="#d97706" stroke-width="1.6"/>
+        <text class="node-title" x="1260" y="274" text-anchor="middle">PathManager</text>
+        <text class="node-sub" x="1260" y="298" text-anchor="middle">日期 / 条码目录</text>
+        <text class="node-note" x="1260" y="318" text-anchor="middle">raw / result / ng</text>
+      </g>
+
+      <g filter="url(#shadow)">
+        <rect x="1186" y="432" width="148" height="92" rx="10" fill="#fff" stroke="#d97706" stroke-width="1.6"/>
+        <text class="node-title" x="1260" y="462" text-anchor="middle">ImageSaver</text>
+        <text class="node-sub" x="1260" y="486" text-anchor="middle">异步保存</text>
+        <text class="node-note" x="1260" y="506" text-anchor="middle">原图 / 标注图</text>
+      </g>
+
+      <g filter="url(#shadow)">
+        <rect x="1186" y="604" width="148" height="92" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="1.6"/>
+        <text class="node-title" x="1260" y="634" text-anchor="middle">result.json</text>
+        <text class="node-sub" x="1260" y="658" text-anchor="middle">检测状态</text>
+        <text class="node-note" x="1260" y="678" text-anchor="middle">倒片面积记录</text>
+      </g>
+
+      <!-- Response -->
+      <g filter="url(#shadow)">
+        <rect x="1417" y="246" width="120" height="92" rx="10" fill="#fff" stroke="#dc2626" stroke-width="1.7"/>
+        <text class="node-title" x="1477" y="276" text-anchor="middle">协议响应</text>
+        <text class="node-sub" x="1477" y="300" text-anchor="middle">RT / MR2</text>
+        <text class="node-note" x="1477" y="320" text-anchor="middle">多行状态</text>
+      </g>
+
+      <g filter="url(#shadow)">
+        <rect x="1417" y="462" width="120" height="92" rx="10" fill="#fff" stroke="#dc2626" stroke-width="1.7"/>
+        <text class="node-title" x="1477" y="492" text-anchor="middle">产线动作</text>
+        <text class="node-sub" x="1477" y="516" text-anchor="middle">OK放行</text>
+        <text class="node-note" x="1477" y="536" text-anchor="middle">NG报警复核</text>
+      </g>
+
+      <!-- Infrastructure -->
+      <g filter="url(#shadow)">
+        <rect x="290" y="800" width="145" height="34" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.2"/>
+        <text class="node-sub" x="362" y="822" text-anchor="middle" font-weight="700">Logger 日志</text>
+      </g>
+      <g filter="url(#shadow)">
+        <rect x="472" y="800" width="145" height="34" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.2"/>
+        <text class="node-sub" x="544" y="822" text-anchor="middle" font-weight="700">Timer 计时</text>
+      </g>
+      <g filter="url(#shadow)">
+        <rect x="654" y="800" width="160" height="34" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.2"/>
+        <text class="node-sub" x="734" y="822" text-anchor="middle" font-weight="700">YAML 配置</text>
+      </g>
+      <g filter="url(#shadow)">
+        <rect x="852" y="800" width="210" height="34" rx="8" fill="#fff" stroke="#d97706" stroke-width="1.2"/>
+        <text class="node-sub" x="957" y="822" text-anchor="middle" font-weight="700">Mock / Benchmark</text>
+      </g>
+      <g filter="url(#shadow)">
+        <rect x="1100" y="800" width="210" height="34" rx="8" fill="#fff" stroke="#059669" stroke-width="1.2"/>
+        <text class="node-sub" x="1205" y="822" text-anchor="middle" font-weight="700">DirectML / CPU 推理</text>
+      </g>
+
+      <!-- Flow lines -->
+      <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M232 282 H324" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+      <text class="flow-label" x="278" y="270" fill="#b45309" text-anchor="middle">TCP :5000</text>
+      <path d="M417 318 V430" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+      <path d="M510 479 C560 479 562 394 570 326 C578 265 594 239 618 239" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+      <path d="M510 652 C548 650 575 596 618 596" fill="none" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#arrowViolet)"/>
+
+      <path d="M719 280 V314" fill="none" stroke="#059669" stroke-width="1.8"/>
+      <path d="M661 314 H1117" fill="none" stroke="#059669" stroke-width="1.8"/>
+      <path d="M661 314 V336" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+      <path d="M775 314 V336" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+      <path d="M889 314 V336" fill="none" stroke="#d97706" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrowAmber)"/>
+      <path d="M1003 314 V336" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+      <path d="M1117 314 V336" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+      <text class="flow-label" x="938" y="304" fill="#047857" text-anchor="middle">ThreadPoolExecutor 并行采集五路相机</text>
+
+      <path d="M661 422 V472" fill="none" stroke="#059669" stroke-width="1.6"/>
+      <path d="M775 422 V472" fill="none" stroke="#059669" stroke-width="1.6"/>
+      <path d="M1003 422 V472" fill="none" stroke="#059669" stroke-width="1.6"/>
+      <path d="M1117 422 V472" fill="none" stroke="#059669" stroke-width="1.6"/>
+      <path d="M661 472 H1117" fill="none" stroke="#059669" stroke-width="1.6"/>
+      <path d="M707 472 V522" fill="none" stroke="#059669" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+      <path d="M815 422 C815 462 858 492 898 522" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#arrowRed)"/>
+      <path d="M889 422 C932 452 1102 456 1186 456" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowAmber)"/>
+      <text class="flow-label" x="1018" y="444" fill="#b45309" text-anchor="middle">相机3仅存图</text>
+
+      <path d="M707 618 C734 668 1036 668 1071 618" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+      <path d="M982 570 H1000" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+      <path d="M1142 548 C1172 548 1164 290 1186 290" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+      <path d="M1142 570 C1166 570 1168 478 1186 478" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+      <path d="M1071 618 C1071 688 1214 724 1260 696" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrowViolet)"/>
+
+      <path d="M1334 650 C1378 650 1384 610 1384 560 C1384 426 1388 292 1417 292" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+      <path d="M1477 338 V462" fill="none" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrowRed)"/>
+      <path d="M1417 508 C1390 508 1384 536 1384 566 V728 H260 C260 650 260 552 232 516" fill="none" stroke="#dc2626" stroke-width="1.35" stroke-dasharray="7 5" opacity="0.78" marker-end="url(#arrowRed)"/>
+      <text class="flow-label" x="835" y="718" fill="#b91c1c" text-anchor="middle">检测结果、倒片状态、NG报警信息回显</text>
+      </g>
+
+      <!-- Legend -->
+      <rect x="52" y="872" width="12" height="12" rx="3" fill="#2563eb"/>
+      <text class="small" x="72" y="883">网络通信</text>
+      <rect x="162" y="872" width="12" height="12" rx="3" fill="#059669"/>
+      <text class="small" x="182" y="883">图像与检测流</text>
+      <rect x="294" y="872" width="12" height="12" rx="3" fill="#d97706"/>
+      <text class="small" x="314" y="883">外部交互与存储</text>
+      <rect x="448" y="872" width="12" height="12" rx="3" fill="#dc2626"/>
+      <text class="small" x="468" y="883">判定与回传</text>
+      <rect x="570" y="872" width="12" height="12" rx="3" fill="#7c3aed"/>
+      <text class="small" x="590" y="883">配置与基础设施</text>
+    </svg>
+  </section>
+</main>
+</body>
+</html>

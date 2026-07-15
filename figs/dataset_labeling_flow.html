@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>快速标注数据集流程</title>
+<style>
+  :root {
+    --page: #f5f7fb;
+    --ink: #172033;
+    --muted: #5f6f87;
+    --panel: #ffffff;
+    --line: #d7e0ee;
+    --blue: #2563eb;
+    --green: #059669;
+    --amber: #d97706;
+    --red: #dc2626;
+    --violet: #7c3aed;
+    --teal: #0f766e;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px;
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  }
+
+  main {
+    width: min(1180px, 100%);
+    margin: 0 auto;
+  }
+
+  header {
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .subtitle {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .board {
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    box-shadow: 0 18px 42px rgba(16, 24, 40, 0.10);
+  }
+
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .mini-step {
+    position: relative;
+    min-height: 92px;
+    padding: 14px 14px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fbfdff;
+  }
+
+  .mini-step::after {
+    content: "";
+    position: absolute;
+    top: 44px;
+    right: -13px;
+    width: 13px;
+    border-top: 2px solid var(--line);
+  }
+
+  .mini-step:last-child::after {
+    display: none;
+  }
+
+  .num {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-bottom: 8px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .mini-step h2,
+  .step h2 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.35;
+  }
+
+  .mini-step p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .notice {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+    align-items: start;
+    margin-bottom: 24px;
+    padding: 16px 18px;
+    border: 1px solid #fecaca;
+    border-left: 5px solid var(--red);
+    border-radius: 8px;
+    background: #fff7f7;
+  }
+
+  .notice strong {
+    color: #991b1b;
+    font-size: 16px;
+  }
+
+  .notice p {
+    margin: 0;
+    color: #7f1d1d;
+    line-height: 1.7;
+  }
+
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 78px 1.2fr 1fr;
+    gap: 18px;
+    align-items: center;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .step-index {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .step-main p,
+  .step-side p {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .step-side {
+    padding-left: 18px;
+    border-left: 1px solid var(--line);
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  code {
+    display: inline-block;
+    max-width: 100%;
+    padding: 2px 6px;
+    border: 1px solid #dbe3ef;
+    border-radius: 5px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .quality {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .quality-item {
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fbfdff;
+  }
+
+  .quality-item h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+  }
+
+  .quality-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .commands {
+    margin-top: 24px;
+    padding: 16px 18px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    background: #eff6ff;
+  }
+
+  .commands h2 {
+    margin: 0 0 12px;
+    color: #1d4ed8;
+    font-size: 17px;
+  }
+
+  .command-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(280px, 1fr));
+    gap: 10px;
+  }
+
+  .command {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 10px;
+    border-radius: 8px;
+    background: #ffffff;
+  }
+
+  .command span {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  footer {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .blue { background: var(--blue); }
+  .green { background: var(--green); }
+  .amber { background: var(--amber); }
+  .red { background: var(--red); }
+  .violet { background: var(--violet); }
+  .teal { background: var(--teal); }
+
+  @media (max-width: 980px) {
+    body {
+      padding: 18px;
+    }
+
+    .overview,
+    .quality {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mini-step::after {
+      display: none;
+    }
+
+    .step {
+      grid-template-columns: 64px 1fr;
+    }
+
+    .step-side {
+      grid-column: 2;
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .command-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .board {
+      padding: 16px;
+    }
+
+    .overview,
+    .quality {
+      grid-template-columns: 1fr;
+    }
+
+    .notice,
+    .step,
+    .command {
+      grid-template-columns: 1fr;
+    }
+
+    .step-side {
+      grid-column: auto;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>快速标注数据集流程</h1>
+    <p class="subtitle">从现场原始图片到 YOLO 训练数据集的最短操作路径</p>
+  </header>
+
+  <section class="board" aria-label="快速标注数据集流程">
+    <div class="overview">
+      <article class="mini-step">
+        <span class="num blue">1</span>
+        <h2>放入新数据</h2>
+        <p>从现场日期目录复制型号文件夹，图片放在 raw 子目录。</p>
+      </article>
+      <article class="mini-step">
+        <span class="num green">2</span>
+        <h2>自动预处理</h2>
+        <p>运行脚本按 01/02/04/05 分类，并生成 labelme 预标注。</p>
+      </article>
+      <article class="mini-step">
+        <span class="num amber">3</span>
+        <h2>人工校正</h2>
+        <p>用 labelme 逐张修正螺钉和 Logo 标注框。</p>
+      </article>
+      <article class="mini-step">
+        <span class="num red">4</span>
+        <h2>复查确认</h2>
+        <p>确认无漏标、无误标，所有图片都已保存 JSON。</p>
+      </article>
+      <article class="mini-step">
+        <span class="num violet">5</span>
+        <h2>转 YOLO</h2>
+        <p>转换格式并自动划分 train / val 数据集。</p>
+      </article>
+    </div>
+
+    <div class="notice">
+      <strong>关键原则</strong>
+      <p>预标注只作为参考。每个可见螺钉和 Logo 都必须人工确认，标注框要紧贴目标边缘；漏标会让模型学到错误背景，误标会直接引入训练噪声。</p>
+    </div>
+
+    <div class="flow">
+      <article class="step">
+        <div class="step-index blue">1</div>
+        <div class="step-main">
+          <h2>准备原始图片</h2>
+          <p>从现场电脑 <code>E:/JideMv/Images/&lt;日期&gt;/</code> 复制型号文件夹到 <code>1.新数据文件夹/</code>。每个型号保留独立文件夹，待标注图片必须位于 <code>raw/</code>。</p>
+        </div>
+        <div class="step-side">
+          <p>文件名需要包含 <code>_01</code>、<code>_02</code>、<code>_04</code>、<code>_05</code> 等位置后缀；<code>_03</code> 图片不参与检测。</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-index green">2</div>
+        <div class="step-main">
+          <h2>运行自动预处理脚本</h2>
+          <p>执行 <code>d:\miniconda3\envs\python_env\python.exe complete_pipeline.py</code>，脚本会读取 raw 图片、按拍摄位置分类，并生成 labelme JSON 预标注。</p>
+        </div>
+        <div class="step-side">
+          <p>输出到 <code>2.处理后数据文件夹/</code>，内部按 <code>01/</code>、<code>02/</code>、<code>04/</code>、<code>05/</code> 分目录保存。</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-index amber">3</div>
+        <div class="step-main">
+          <h2>用 labelme 人工校正</h2>
+          <p>执行 <code>d:\miniconda3\envs\python_env\python.exe -m labelme</code>，使用 open Dir 依次打开 <code>2.处理后数据文件夹/01</code>、<code>02</code>、<code>04</code>、<code>05</code>。</p>
+          <div class="tag-row">
+            <span class="tag">screw = 螺钉</span>
+            <span class="tag">logo = Logo</span>
+            <span class="tag">Ctrl + R 画框</span>
+            <span class="tag">Ctrl + S 保存</span>
+            <span class="tag">D 下一张</span>
+          </div>
+        </div>
+        <div class="step-side">
+          <p>逐张检查预标注框：位置是否贴边、类别是否正确、是否漏标、是否误标。错误框按 Delete 删除，漏标目标重新画矩形框。</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-index red">4</div>
+        <div class="step-main">
+          <h2>标注完成检查</h2>
+          <p>进入转换前，确认四个位置目录全部处理完，labelme 文件列表中每张图片都显示已保存状态。</p>
+        </div>
+        <div class="step-side">
+          <p>检查重点：没有漏标目标、没有错误类别、框体紧贴目标边缘、同类目标标注尺度保持一致。</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-index violet">5</div>
+        <div class="step-main">
+          <h2>转换为 YOLO 数据集</h2>
+          <p>执行 <code>d:\miniconda3\envs\python_env\python.exe labelme2yolo.py</code>，脚本会读取 labelme JSON，转换为 YOLO 标签，并按 8:2 自动划分训练集和验证集。</p>
+        </div>
+        <div class="step-side">
+          <p>最终生成 <code>screw_dataset/train</code>、<code>screw_dataset/val</code> 和 <code>classes.txt</code>；类别映射为 <code>logo -> 0</code>、<code>screw -> 1</code>。</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-index teal">6</div>
+        <div class="step-main">
+          <h2>后续训练与导出</h2>
+          <p>数据集确认无误后，运行 <code>train.py</code> 开始训练；训练完成后修改 <code>export_onnx.py</code> 中的 best.pt 路径并导出 <code>best.onnx</code>。</p>
+        </div>
+        <div class="step-side">
+          <p>训练结果位于 <code>runs/detect/trainN/weights/best.pt</code>，ONNX 文件会复制到 <code>model/best.onnx</code>，用于现场替换部署。</p>
+        </div>
+      </article>
+    </div>
+
+    <section class="quality" aria-label="标注质量检查">
+      <article class="quality-item">
+        <h3>完整性</h3>
+        <p>所有可见的螺钉和 Logo 都要标注，一个目标都不能漏。</p>
+      </article>
+      <article class="quality-item">
+        <h3>精确性</h3>
+        <p>标注框紧贴目标边缘，避免过大空白或裁掉目标。</p>
+      </article>
+      <article class="quality-item">
+        <h3>一致性</h3>
+        <p>同一类目标采用一致的框选标准，不能有松有紧。</p>
+      </article>
+      <article class="quality-item">
+        <h3>正确性</h3>
+        <p>螺钉标为 screw，Logo 标为 logo，不要混淆类别。</p>
+      </article>
+    </section>
+
+    <section class="commands" aria-label="关键命令速查">
+      <h2>关键命令速查</h2>
+      <div class="command-grid">
+        <div class="command">
+          <span>预处理</span>
+          <code>d:\miniconda3\envs\python_env\python.exe complete_pipeline.py</code>
+        </div>
+        <div class="command">
+          <span>启动标注</span>
+          <code>d:\miniconda3\envs\python_env\python.exe -m labelme</code>
+        </div>
+        <div class="command">
+          <span>格式转换</span>
+          <code>d:\miniconda3\envs\python_env\python.exe labelme2yolo.py</code>
+        </div>
+        <div class="command">
+          <span>训练模型</span>
+          <code>d:\miniconda3\envs\python_env\python.exe train.py</code>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <footer>快速标注主线：新数据 -> 自动预标注 -> labelme 校正 -> 质量复查 -> YOLO 数据集</footer>
+</main>
+</body>
+</html>

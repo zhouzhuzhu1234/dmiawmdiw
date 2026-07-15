@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>倒片亮点检测流程图</title>
+<style>
+  :root {
+    --paper: #ffffff;
+    --ink: #172033;
+    --muted: #5f6f87;
+    --line: #c9d6e8;
+    --blue: #2563eb;
+    --teal: #0f766e;
+    --amber: #d97706;
+    --violet: #7c3aed;
+    --red: #dc2626;
+    --green: #059669;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: #eef3f8;
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Segoe UI", Arial, sans-serif;
+  }
+
+  body {
+    display: grid;
+    place-items: center;
+  }
+
+  .slide {
+    width: 1600px;
+    height: 900px;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 24px 68px rgba(15, 23, 42, 0.14);
+  }
+
+  svg {
+    display: block;
+    width: 1600px;
+    height: 900px;
+  }
+
+  text {
+    letter-spacing: 0;
+  }
+
+  .title {
+    fill: var(--ink);
+    font-size: 36px;
+    font-weight: 800;
+  }
+
+  .subtitle {
+    fill: var(--muted);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .stage {
+    font-size: 22px;
+    font-weight: 800;
+    fill: #ffffff;
+  }
+
+  .node-title {
+    fill: var(--ink);
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .node-text {
+    fill: var(--muted);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .small {
+    fill: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .judge {
+    fill: #ffffff;
+    font-size: 21px;
+    font-weight: 800;
+  }
+
+  .result {
+    fill: #ffffff;
+    font-size: 24px;
+    font-weight: 900;
+  }
+
+  .result-sub {
+    fill: rgba(255, 255, 255, 0.84);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  @media print {
+    @page {
+      size: 13.333in 7.5in landscape;
+      margin: 0;
+    }
+
+    html,
+    body,
+    .slide {
+      width: 1600px;
+      height: 900px;
+      background: #ffffff;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="slide" aria-label="倒片亮点检测流程图">
+  <svg viewBox="0 0 1600 900" role="img" aria-labelledby="svgTitle svgDesc" xmlns="http://www.w3.org/2000/svg">
+    <title id="svgTitle">倒片亮点检测流程图</title>
+    <desc id="svgDesc">流程从统一预处理开始，依次经过有效区域提取、水平背景扣除、亮点候选提取、连通域过滤评分，最后输出 OK 或 NG。</desc>
+
+    <defs>
+      <filter id="shadow" x="-12%" y="-16%" width="124%" height="138%">
+        <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.13"/>
+      </filter>
+
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="#94a3b8"/>
+      </marker>
+
+      <linearGradient id="blueGrad" x1="0" x2="1">
+        <stop offset="0%" stop-color="#2563eb"/>
+        <stop offset="100%" stop-color="#60a5fa"/>
+      </linearGradient>
+      <linearGradient id="tealGrad" x1="0" x2="1">
+        <stop offset="0%" stop-color="#0f766e"/>
+        <stop offset="100%" stop-color="#22c55e"/>
+      </linearGradient>
+      <linearGradient id="amberGrad" x1="0" x2="1">
+        <stop offset="0%" stop-color="#d97706"/>
+        <stop offset="100%" stop-color="#f59e0b"/>
+      </linearGradient>
+      <linearGradient id="violetGrad" x1="0" x2="1">
+        <stop offset="0%" stop-color="#7c3aed"/>
+        <stop offset="100%" stop-color="#a78bfa"/>
+      </linearGradient>
+      <linearGradient id="redGrad" x1="0" x2="1">
+        <stop offset="0%" stop-color="#dc2626"/>
+        <stop offset="100%" stop-color="#f97316"/>
+      </linearGradient>
+      <linearGradient id="greenGrad" x1="0" x2="1">
+        <stop offset="0%" stop-color="#059669"/>
+        <stop offset="100%" stop-color="#34d399"/>
+      </linearGradient>
+    </defs>
+
+    <rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+    <rect x="42" y="36" width="1516" height="828" rx="28" fill="#f8fbff" stroke="#dbe5f2"/>
+
+    <text class="title" x="800" y="92" text-anchor="middle">倒片亮点检测流程图</text>
+    <text class="subtitle" x="800" y="122" text-anchor="middle">从统一预处理开始，聚焦算法检测链路</text>
+
+    <!-- main arrows -->
+    <path d="M295 384 H356" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
+    <path d="M597 384 H658" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
+    <path d="M899 384 H960" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
+    <path d="M1201 384 H1262" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
+
+    <!-- stage 1 -->
+    <g filter="url(#shadow)">
+      <rect x="70" y="198" width="225" height="372" rx="22" fill="#ffffff" stroke="#cfe0ff"/>
+      <rect x="70" y="198" width="225" height="66" rx="22" fill="url(#blueGrad)"/>
+      <rect x="70" y="240" width="225" height="24" fill="url(#blueGrad)"/>
+      <text class="stage" x="182.5" y="239" text-anchor="middle">统一预处理</text>
+      <text class="node-title" x="94" y="307">读取图像</text>
+      <text class="node-text" x="94" y="337">兼容中文路径</text>
+      <line x1="94" y1="365" x2="271" y2="365" stroke="#e2e8f0" stroke-width="2"/>
+      <text class="node-title" x="94" y="404">尺寸归一</text>
+      <text class="node-text" x="94" y="434">最长边缩放到 1280</text>
+      <line x1="94" y1="462" x2="271" y2="462" stroke="#e2e8f0" stroke-width="2"/>
+      <text class="node-title" x="94" y="501">参数同步</text>
+      <text class="node-text" x="94" y="531">面积 / 裁边按比例缩放</text>
+    </g>
+
+    <!-- stage 2 -->
+    <g filter="url(#shadow)">
+      <rect x="372" y="198" width="225" height="372" rx="22" fill="#ffffff" stroke="#b9efe7"/>
+      <rect x="372" y="198" width="225" height="66" rx="22" fill="url(#tealGrad)"/>
+      <rect x="372" y="240" width="225" height="24" fill="url(#tealGrad)"/>
+      <text class="stage" x="484.5" y="239" text-anchor="middle">有效区域提取</text>
+      <text class="node-title" x="396" y="307">灰度转换</text>
+      <text class="node-text" x="396" y="337">BGR -> Gray</text>
+      <line x1="396" y1="365" x2="573" y2="365" stroke="#e2e8f0" stroke-width="2"/>
+      <text class="node-title" x="396" y="404">中心暗区定位</text>
+      <text class="node-text" x="396" y="434">中心 ROI + Otsu 阈值</text>
+      <line x1="396" y1="462" x2="573" y2="462" stroke="#e2e8f0" stroke-width="2"/>
+      <text class="node-title" x="396" y="501">fan_mask 生成</text>
+      <text class="node-text" x="396" y="531">floodFill + 填洞 + 裁边</text>
+    </g>
+
+    <!-- stage 3 -->
+    <g filter="url(#shadow)">
+      <rect x="674" y="198" width="225" height="372" rx="22" fill="#ffffff" stroke="#ffe0aa"/>
+      <rect x="674" y="198" width="225" height="66" rx="22" fill="url(#amberGrad)"/>
+      <rect x="674" y="240" width="225" height="24" fill="url(#amberGrad)"/>
+      <text class="stage" x="786.5" y="239" text-anchor="middle">水平背景扣除</text>
+      <text class="node-title" x="698" y="307">背景估计</text>
+      <text class="node-text" x="698" y="337">横向均值滤波</text>
+      <line x1="698" y1="365" x2="875" y2="365" stroke="#e2e8f0" stroke-width="2"/>
+      <text class="node-title" x="698" y="404">残差计算</text>
+      <text class="node-text" x="698" y="434">gray - background</text>
+      <line x1="698" y1="462" x2="875" y2="462" stroke="#e2e8f0" stroke-width="2"/>
+      <text class="node-title" x="698" y="501">保留局部突起</text>
+      <text class="node-text" x="698" y="531">削弱白色水平横线</text>
+    </g>
+
+    <!-- stage 4 -->
+    <g filter="url(#shadow)">
+      <rect x="976" y="198" width="225" height="372" rx="22" fill="#ffffff" stroke="#dcc8ff"/>
+      <rect x="976" y="198" width="225" height="66" rx="22" fill="url(#violetGrad)"/>
+      <rect x="976" y="240" width="225" height="24" fill="url(#violetGrad)"/>
+      <text class="stage" x="1088.5" y="239" text-anchor="middle">亮点候选提取</text>
+      <text class="node-title" x="1000" y="307">三重约束</text>
+      <text class="node-text" x="1000" y="337">残差阈值 + 灰度阈值</text>
+      <line x1="1000" y1="365" x2="1177" y2="365" stroke="#e2e8f0" stroke-width="2"/>
+      <text class="node-title" x="1000" y="404">区域限制</text>
+      <text class="node-text" x="1000" y="434">必须位于 fan_mask 内</text>
+      <line x1="1000" y1="462" x2="1177" y2="462" stroke="#e2e8f0" stroke-width="2"/>
+      <text class="node-title" x="1000" y="501">候选连通</text>
+      <text class="node-text" x="1000" y="531">形态学闭运算</text>
+    </g>
+
+    <!-- stage 5 -->
+    <g filter="url(#shadow)">
+      <rect x="1278" y="198" width="252" height="372" rx="22" fill="#ffffff" stroke="#ffd0d0"/>
+      <rect x="1278" y="198" width="252" height="66" rx="22" fill="url(#redGrad)"/>
+      <rect x="1278" y="240" width="252" height="24" fill="url(#redGrad)"/>
+      <text class="stage" x="1404" y="239" text-anchor="middle">过滤评分</text>
+      <text class="node-title" x="1302" y="307">连通域分析</text>
+      <text class="node-text" x="1302" y="337">面积 / 外接框 / 灰度 / 残差</text>
+      <line x1="1302" y1="365" x2="1506" y2="365" stroke="#e2e8f0" stroke-width="2"/>
+      <text class="node-title" x="1302" y="404">候选过滤</text>
+      <text class="node-text" x="1302" y="434">面积、位置、宽高比、实心度</text>
+      <line x1="1302" y1="462" x2="1506" y2="462" stroke="#e2e8f0" stroke-width="2"/>
+      <text class="node-title" x="1302" y="501">综合评分</text>
+      <text class="node-text" x="1302" y="531">亮度 + 残差 + 紧凑度</text>
+    </g>
+
+    <!-- output branch -->
+    <path d="M1404 570 V628" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
+
+    <g filter="url(#shadow)">
+      <path d="M1404 628 L1520 696 L1404 764 L1288 696 Z" fill="#334155"/>
+      <text class="judge" x="1404" y="688" text-anchor="middle">是否检测到</text>
+      <text class="judge" x="1404" y="718" text-anchor="middle">倒片亮点?</text>
+    </g>
+
+    <path d="M1288 696 H1180" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
+    <path d="M1520 696 H1544 V785 H1140" stroke="#94a3b8" stroke-width="4" stroke-linecap="round" fill="none" marker-end="url(#arrow)"/>
+
+    <text class="small" x="1234" y="680" text-anchor="middle">是</text>
+    <text class="small" x="1538" y="676" text-anchor="middle">否</text>
+
+    <g filter="url(#shadow)">
+      <rect x="952" y="646" width="228" height="100" rx="22" fill="url(#redGrad)"/>
+      <text class="result" x="1066" y="690" text-anchor="middle">NG</text>
+      <text class="result-sub" x="1066" y="719" text-anchor="middle">标框 + 分数 + summary</text>
+    </g>
+
+    <g filter="url(#shadow)">
+      <rect x="912" y="760" width="228" height="84" rx="22" fill="url(#greenGrad)"/>
+      <text class="result" x="1026" y="795" text-anchor="middle">OK</text>
+      <text class="result-sub" x="1026" y="823" text-anchor="middle">无亮点候选通过</text>
+    </g>
+
+    <!-- compact output note -->
+    <g>
+      <rect x="70" y="648" width="780" height="128" rx="22" fill="#ffffff" stroke="#dbe5f2"/>
+      <text class="node-title" x="104" y="691">最终文件输出</text>
+      <text class="node-text" x="104" y="724">结果图：*_result.jpg　　调试图：fanmask / candidate_mask / residual / flood_seed_mask</text>
+      <text class="node-text" x="104" y="756">汇总表：summary.csv，记录 status、count、best_score、boxes、scale、error</text>
+    </g>
+  </svg>
+</main>
+</body>
+</html>

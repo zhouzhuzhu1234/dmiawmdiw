@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>空调外机装配检测技术路线图</title>
+<style>
+  :root {
+    --ink: #14233a;
+    --muted: #64748b;
+    --line: #334155;
+    --dash: #8ca0b7;
+    --blue: #2b84d7;
+    --green: #2f9b47;
+    --orange: #c47a08;
+    --purple: #7d62d9;
+    --red: #cf4d69;
+    --blue-bg: #eaf5ff;
+    --green-bg: #edf9ef;
+    --orange-bg: #fff8e7;
+    --purple-bg: #f3efff;
+    --red-bg: #fff0f3;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 18px;
+    background: #f5f7fb;
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", Arial, sans-serif;
+  }
+
+  .stage {
+    width: 1600px;
+    margin: 0 auto;
+  }
+
+  .slide {
+    position: relative;
+    width: 1600px;
+    height: 900px;
+    overflow: hidden;
+    border: 1px solid #d7dee9;
+    border-radius: 6px;
+    background: #ffffff;
+    box-shadow: 0 22px 48px rgba(31, 45, 61, 0.14);
+  }
+
+  .title {
+    position: absolute;
+    top: 13px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #63758c;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .lanes {
+    position: absolute;
+    inset: 40px 20px 22px 20px;
+  }
+
+  .lane {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border: 2px solid;
+    border-radius: 24px;
+    background: var(--lane-bg);
+  }
+
+  .lane-blue {
+    left: 0;
+    width: 412px;
+    --lane-bg: var(--blue-bg);
+    border-color: #b6ddfb;
+  }
+
+  .lane-green {
+    left: 440px;
+    width: 196px;
+    --lane-bg: var(--green-bg);
+    border-color: #afdcb6;
+  }
+
+  .lane-orange {
+    left: 656px;
+    width: 526px;
+    --lane-bg: var(--orange-bg);
+    border-color: #f0d28c;
+  }
+
+  .lane-purple {
+    left: 1202px;
+    width: 178px;
+    --lane-bg: var(--purple-bg);
+    border-color: #ccbaf5;
+  }
+
+  .lane-red {
+    left: 1400px;
+    width: 160px;
+    --lane-bg: var(--red-bg);
+    border-color: #f2b5c2;
+  }
+
+  .lane-head {
+    position: absolute;
+    top: 30px;
+    left: 26px;
+    right: 22px;
+  }
+
+  .lane-head h2 {
+    margin: 0 0 9px;
+    color: var(--ink);
+    font-size: 27px;
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: 0;
+  }
+
+  .lane-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.28;
+    font-weight: 500;
+  }
+
+  .card {
+    position: absolute;
+    width: 150px;
+    min-height: 112px;
+    padding: 26px 17px 18px;
+    border: 2px solid var(--color);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 16px 28px rgba(29, 42, 60, 0.12);
+  }
+
+  .card.wide {
+    width: 172px;
+  }
+
+  .card.small {
+    min-height: 98px;
+    padding-top: 26px;
+  }
+
+  .badge {
+    position: absolute;
+    top: 21px;
+    left: 20px;
+    width: 50px;
+    height: 30px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: var(--color);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .card h3 {
+    margin: 37px 0 7px;
+    color: #101d31;
+    font-size: 23px;
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: 0;
+  }
+
+  .card.small h3 {
+    margin-top: 33px;
+    font-size: 21px;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.28;
+    font-weight: 500;
+  }
+
+  .box {
+    position: absolute;
+    width: 160px;
+    min-height: 88px;
+    padding: 18px 18px 14px;
+    border: 2px solid var(--color);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 15px 28px rgba(29, 42, 60, 0.13);
+  }
+
+  .box h3 {
+    margin: 0 0 8px;
+    font-size: 21px;
+    line-height: 1.05;
+    font-weight: 900;
+  }
+
+  .box p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.28;
+  }
+
+  .arrow {
+    position: absolute;
+    height: 2px;
+    background: var(--line);
+    transform-origin: left center;
+  }
+
+  .arrow::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    right: -1px;
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 9px solid var(--line);
+  }
+
+  .dash-v {
+    position: absolute;
+    width: 0;
+    border-left: 2px dashed var(--dash);
+  }
+
+  .dash-v::after {
+    content: "";
+    position: absolute;
+    left: -6px;
+    bottom: -1px;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 9px solid var(--dash);
+  }
+
+  .dash-v.up::after {
+    top: -1px;
+    bottom: auto;
+    border-top: 0;
+    border-bottom: 9px solid var(--dash);
+  }
+
+  .top-return {
+    position: absolute;
+    left: 304px;
+    top: 0;
+    width: 1265px;
+    height: 305px;
+    border-top: 3px solid #53657a;
+    border-right: 3px solid #53657a;
+    border-left: 3px solid #53657a;
+    pointer-events: none;
+  }
+
+  .top-return::after {
+    content: "";
+    position: absolute;
+    left: -7px;
+    bottom: -1px;
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 11px solid #53657a;
+  }
+
+  .top-note {
+    position: absolute;
+    left: 660px;
+    top: -31px;
+    width: 520px;
+    color: #63758c;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .label {
+    position: absolute;
+    color: #6c7d92;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .c01 { left: 22px; top: 292px; --color: var(--blue); }
+  .c02 { left: 245px; top: 292px; --color: var(--blue); }
+  .c03 { left: 462px; top: 292px; --color: var(--green); }
+  .c04 { left: 662px; top: 292px; --color: var(--orange); }
+  .c05 { left: 848px; top: 292px; --color: var(--orange); }
+  .c06 { left: 1036px; top: 292px; --color: var(--orange); }
+  .c07 { left: 1224px; top: 292px; --color: var(--purple); }
+  .c08 { left: 1418px; top: 292px; --color: var(--red); }
+
+  .b-camera { left: 672px; top: 646px; --color: var(--red); }
+  .b-yaml { left: 840px; top: 128px; --color: var(--purple); }
+  .b-backfin { left: 1034px; top: 128px; --color: var(--purple); }
+  .b-json { left: 1226px; top: 646px; --color: var(--purple); }
+  .b-board { left: 1404px; top: 646px; --color: var(--red); }
+  .b-actuator { left: 1404px; top: 786px; --color: var(--red); }
+  .b-log { left: 474px; top: 646px; --color: var(--green); }
+
+  .a12 { left: 172px; top: 380px; width: 72px; }
+  .a23 { left: 395px; top: 380px; width: 68px; }
+  .a34 { left: 612px; top: 380px; width: 50px; }
+  .a45 { left: 812px; top: 380px; width: 36px; }
+  .a56 { left: 998px; top: 380px; width: 38px; }
+  .a67 { left: 1186px; top: 380px; width: 39px; }
+  .a78 { left: 1365px; top: 380px; width: 52px; }
+
+  .d-log { left: 540px; top: 421px; height: 225px; }
+  .d-camera { left: 746px; top: 526px; height: 120px; }
+  .d-yaml { left: 926px; top: 214px; height: 78px; }
+  .d-backfin { left: 1118px; top: 214px; height: 78px; }
+  .d-json { left: 1296px; top: 526px; height: 120px; }
+  .d-board { left: 1484px; top: 421px; height: 225px; }
+  .d-actuator { left: 1484px; top: 734px; height: 52px; }
+
+  .return-line {
+    position: absolute;
+    left: 1534px;
+    top: 380px;
+    width: 34px;
+    height: 305px;
+    border-top: 2px solid #53657a;
+    border-right: 2px solid #53657a;
+  }
+
+  @media print {
+    @page {
+      size: 16in 9in landscape;
+      margin: 0;
+    }
+
+    body {
+      padding: 0;
+      background: #fff;
+    }
+
+    .stage,
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <section class="slide" aria-label="空调外机装配检测技术路线图">
+    <h1 class="title">空调外机视觉检测技术路线图</h1>
+    <div class="lanes">
+      <div class="top-note">检测结果、NG报警、图片与 JSON 追溯回传</div>
+      <div class="top-return"></div>
+
+      <section class="lane lane-blue">
+        <div class="lane-head">
+          <h2>人机交互</h2>
+          <p>操作、预览与结果展示</p>
+        </div>
+      </section>
+      <section class="lane lane-green">
+        <div class="lane-head">
+          <h2>应用调度</h2>
+          <p>流程与线程控制</p>
+        </div>
+      </section>
+      <section class="lane lane-orange">
+        <div class="lane-head">
+          <h2>机器视觉检测</h2>
+          <p>采集、预处理、ONNX检测、倒片检测</p>
+        </div>
+      </section>
+      <section class="lane lane-purple">
+        <div class="lane-head">
+          <h2>数据判定</h2>
+          <p>规则、面积与追溯</p>
+        </div>
+      </section>
+      <section class="lane lane-red">
+        <div class="lane-head">
+          <h2>结果回传</h2>
+          <p>TCP与产线联动</p>
+        </div>
+      </section>
+
+      <article class="card c01">
+        <span class="badge">01</span>
+        <h3>操作人员</h3>
+        <p>放入外机<br>触发检测</p>
+      </article>
+
+      <article class="card c02 wide">
+        <span class="badge">02</span>
+        <h3>触控界面</h3>
+        <p>预览 / 检测 / 结果展示</p>
+      </article>
+
+      <article class="card c03 wide">
+        <span class="badge">03</span>
+        <h3>业务调度</h3>
+        <p>触发采图<br>并行任务管理</p>
+      </article>
+
+      <article class="card c04">
+        <span class="badge">04</span>
+        <h3>图像采集</h3>
+        <p>五相机同步<br>原图保存</p>
+      </article>
+
+      <article class="card c05 wide">
+        <span class="badge">05</span>
+        <h3>预处理</h3>
+        <p>尺寸缩放<br>ROI / 阈值准备</p>
+      </article>
+
+      <article class="card c06 wide">
+        <span class="badge">06</span>
+        <h3>AI检测</h3>
+        <p>YOLO ONNX<br>螺钉 / 商标 / 铭牌</p>
+      </article>
+
+      <article class="card c07 wide">
+        <span class="badge">07</span>
+        <h3>规则判定</h3>
+        <p>数量统计<br>倒片面积判 NG</p>
+      </article>
+
+      <article class="card c08">
+        <span class="badge">08</span>
+        <h3>TCP回传</h3>
+        <p>OK / NG<br>倒片状态</p>
+      </article>
+
+      <article class="box b-yaml">
+        <h3>config.yaml</h3>
+        <p>相机 / 模型<br>阈值 / ng_area</p>
+      </article>
+
+      <article class="box b-backfin">
+        <h3>倒片检测</h3>
+        <p>仅相机2<br>与ONNX并行</p>
+      </article>
+
+      <article class="box b-camera">
+        <h3>工业相机</h3>
+        <p>五路采集<br>曝光 / 亮度控制</p>
+      </article>
+
+      <article class="box b-log">
+        <h3>日志记录</h3>
+        <p>耗时统计<br>异常追踪</p>
+      </article>
+
+      <article class="box b-json">
+        <h3>result.json</h3>
+        <p>检测状态<br>倒片面积记录</p>
+      </article>
+
+      <article class="box b-board">
+        <h3>产线控制</h3>
+        <p>PLC / 上位机<br>协议通信</p>
+      </article>
+
+      <article class="box b-actuator">
+        <h3>报警提示</h3>
+        <p>NG拦截<br>人工复核</p>
+      </article>
+
+      <div class="arrow a12"></div>
+      <div class="arrow a23"></div>
+      <div class="arrow a34"></div>
+      <div class="arrow a45"></div>
+      <div class="arrow a56"></div>
+      <div class="arrow a67"></div>
+      <div class="arrow a78"></div>
+
+      <div class="dash-v d-log"></div>
+      <div class="dash-v d-camera up"></div>
+      <div class="dash-v d-yaml"></div>
+      <div class="dash-v d-backfin"></div>
+      <div class="dash-v d-json up"></div>
+      <div class="dash-v d-board"></div>
+      <div class="dash-v d-actuator"></div>
+      <div class="return-line"></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
